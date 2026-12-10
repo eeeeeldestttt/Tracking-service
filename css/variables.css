@@ -1,0 +1,46 @@
+/* ==========================================================================
+   DESIGN TOKENS - TRACKINGSERVICE / SERVICE TRACER (CUSTOMER + ADMIN)
+   ========================================================================== */
+:root {
+  /* Warna Utama & Aksen */
+  --color-primary: #1D43B8;
+  --color-primary-hover: #163596;
+  --color-primary-soft: #DCE8FD;
+  --color-primary-text: #2563EB;
+
+  /* Warna Badge & Status */
+  --color-badge-green-bg: #BBE8D8;
+  --color-badge-green-text: #166534;
+  --color-warning: #C25E00;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-bg: #FEE2E2;
+
+  /* Warna Netral & Latar */
+  --color-bg: #F3F6FA;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #EFEFEF;
+  --color-pill-gray: #DCDCDC;
+  --color-border: #E2E8F0;
+  --color-border-dark: #1E293B;
+
+  /* Warna Teks */
+  --color-text-main: #0F172A;
+  --color-text-muted: #64748B;
+  --color-text-light: #94A3B8;
+
+  /* Tipografi */
+  --font-main: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Bentuk & Spasi */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 9999px;
+
+  /* Bayangan */
+  --shadow-card: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
+}

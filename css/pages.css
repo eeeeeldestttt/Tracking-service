@@ -1,0 +1,588 @@
+/* ==========================================================================
+   PAGE-SPECIFIC STYLES (CUSTOMER & ADMIN / TEKNISI)
+   ========================================================================== */
+
+/* --- LAYAR 01: INDEX / SELAMAT DATANG --- */
+.welcome-header {
+  margin-bottom: 1.5rem;
+  padding-top: 1rem;
+}
+
+.welcome-header h1 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.welcome-header p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.role-card h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.role-card p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.125rem;
+}
+
+.role-card__footer {
+  margin-top: 0.875rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+}
+
+.role-card__footer a {
+  color: var(--color-text-main);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* --- LAYAR 02: DASHBOARD PELANGGAN --- */
+.dash-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.dash-topbar h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.dash-topbar p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.icon-btn-circle {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-main);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.hero-banner__img {
+  width: 100%;
+  height: 165px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  background-color: #1E293B;
+}
+
+.hero-banner h2 {
+  font-size: 1.125rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.hero-banner p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.track-input {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 600;
+  padding: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.info-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.info-strip__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-text-main);
+}
+
+.info-strip h3 {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.info-strip p {
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+}
+
+.section-heading {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin: 1.35rem 0 0.75rem;
+}
+
+.article-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.875rem;
+}
+
+.article-card__tag {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.article-card__body {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.article-card__thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  background-color: #CBD5E1;
+}
+
+.article-card__body h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.article-card__body p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.article-card__footer {
+  padding-top: 0.75rem;
+  text-align: right;
+}
+
+.article-card__link {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+/* --- LAYAR 03: PELACAKAN SERVICE --- */
+.kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.kv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.kv-row__label {
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.kv-row__value {
+  font-weight: 500;
+  color: var(--color-text-main);
+  text-align: right;
+}
+
+.pill-date {
+  background-color: var(--color-pill-gray);
+  padding: 0.25rem 0.875rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.825rem;
+  font-weight: 600;
+  min-width: 112px;
+  text-align: center;
+}
+
+.repair-note-box {
+  margin-top: 1rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.repair-note-box__title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.repair-note-box__content {
+  background-color: var(--color-primary-soft);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  line-height: 1.45;
+}
+
+.action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.action-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* --- LAYAR 04: DETAIL SERVICE --- */
+.filter-pills {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.chip {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-main);
+}
+
+.chip--active {
+  background-color: var(--color-primary-soft);
+  border-color: transparent;
+  color: var(--color-primary-text);
+  flex: 1;
+  text-align: center;
+}
+
+.ticket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.ticket-top span:first-child {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.badge-new {
+  background-color: var(--color-surface-muted);
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.device-photo {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  background-color: #CBD5E1;
+}
+
+.detail-field {
+  margin-bottom: 0.75rem;
+}
+
+.detail-field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.detail-field__value {
+  font-size: 0.875rem;
+  color: var(--color-text-main);
+  margin-top: 0.1rem;
+}
+
+.detail-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.estimasi-tag {
+  background-color: var(--color-surface-muted);
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.cost-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.cost-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1rem;
+  font-weight: 800;
+  padding-top: 0.75rem;
+  margin-top: 0.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.cost-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+/* --- LAYAR 05: LOGIN ADMIN --- */
+.login-brand-box {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-text-main);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.login-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.login-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.forgot-link {
+  display: block;
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+/* --- ADMIN / TEKNISI PAGES (LO-FI TO HI-FI) --- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.stat-card__value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  line-height: 1.2;
+}
+
+.stat-card__label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.search-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .search-filter-bar {
+    flex-direction: row;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.filter-tab {
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-tab.active {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.ticket-list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ticket-list-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ticket-code {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.ticket-list-card__body h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ticket-list-card__body p {
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+}
+
+.ticket-list-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+
+/* Resi Generated Box */
+.resi-highlight-box {
+  background-color: var(--color-primary-soft);
+  border: 2px dashed var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.resi-highlight-box__label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.resi-highlight-box__code {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: 0.04em;
+  margin: 0.35rem 0;
+}
+
+/* Nota / Struk Print Box */
+.nota-paper {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.nota-header {
+  text-align: center;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--color-border);
+}
+
+.nota-header h2 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.nota-header p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+@media print {
+  .no-print, .bottom-nav, .page-header__back {
+    display: none !important;
+  }
+  body {
+    background-color: #FFFFFF;
+  }
+  .app-container {
+    padding: 0;
+    max-width: 100%;
+  }
+}

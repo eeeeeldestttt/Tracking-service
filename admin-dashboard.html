@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin & Teknisi - TrackingService</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Top Bar Admin -->
+    <header class="dash-topbar">
+      <div>
+        <h1>Dashboard Admin</h1>
+        <p>Kelola tiket servis, perbaikan &amp; pengambilan</p>
+      </div>
+      <a href="index.html" class="icon-btn-circle" aria-label="Keluar" title="Keluar ke Halaman Awal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Ringkasan Statistik -->
+    <section class="stats-grid" aria-label="Ringkasan Servis">
+      <div class="stat-card">
+        <div class="stat-card__value" id="statTotal">0</div>
+        <div class="stat-card__label">Total Tiket</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value" id="statProses">0</div>
+        <div class="stat-card__label">Sedang Proses</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value" id="statSelesai">0</div>
+        <div class="stat-card__label">Siap Diambil</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-card__value" id="statDiambil">0</div>
+        <div class="stat-card__label">Arsip / Diambil</div>
+      </div>
+    </section>
+
+    <!-- Tombol Utama Alur 1: Pembuatan Tiket Servis -->
+    <div style="margin-bottom: 1.25rem;">
+      <a href="admin-tambah-servis.html" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Tambah Servis Baru</span>
+      </a>
+    </div>
+
+    <!-- Pencarian Kode Resi / Nama Pelanggan (Alur 2 & Alur 3) -->
+    <section aria-label="Daftar Servis">
+      <div class="search-filter-bar">
+        <input 
+          type="search" 
+          id="adminSearchInput" 
+          class="form-input" 
+          placeholder="Cari kode resi, pelanggan, atau perangkat..."
+        >
+      </div>
+
+      <!-- Tab Filter Status -->
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+        <button type="button" class="filter-tab" data-filter="proses">Proses</button>
+        <button type="button" class="filter-tab" data-filter="selesai">Selesai (Siap Diambil)</button>
+        <button type="button" class="filter-tab" data-filter="diambil">Riwayat / Diambil</button>
+      </div>
+
+      <!-- Daftar Kartu Servis -->
+      <div id="adminTicketList"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Admin -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Daftar Servis</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="16"></line>
+        <line x1="8" y1="12" x2="16" y2="12"></line>
+      </svg>
+      <span>Tambah Tiket</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span>Pengambilan</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

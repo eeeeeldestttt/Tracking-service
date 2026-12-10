@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelacakan Service - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="page-header">
+      <a href="dashboard-pelanggan.html" class="page-header__back" aria-label="Kembali ke Beranda">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <h1 class="page-header__title">Pelacakan Service</h1>
+    </header>
+
+    <section class="card">
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-row__label">Kode Service :</span>
+          <span class="kv-row__value" id="trackKode">ABC-20261103</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Nama Pelanggan :</span>
+          <span class="kv-row__value" id="trackNama">Budiono siregar</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Jenis Barang :</span>
+          <span class="kv-row__value" id="trackBarang">Laptop KHMG</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-row__label">Tanggal Diterima :</span>
+          <span class="pill-date" id="trackTglMasuk">03 nov 2026</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Estimasi Selesai :</span>
+          <span class="pill-date" id="trackEstimasi">06 nov 2026</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Durasi Service :</span>
+          <span class="pill-date" id="trackDurasi">3 Hari</span>
+        </div>
+      </div>
+
+      <div class="repair-note-box">
+        <div class="repair-note-box__title">Informasi Perbaikan</div>
+        <div class="repair-note-box__content" id="trackCatatan">
+          Perangkat sedang dalam proses pemeriksaan dan perbaikan oleh teknisi
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 1.05rem; font-weight: 800;">Status Servis</h2>
+      <ul class="timeline" id="trackTimeline">
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--done">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <h4>Barang Diterima</h4>
+            <p>10.15 - Barang sudah diterima oleh teknisi</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--done">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <h4>Pemeriksaan</h4>
+            <p>11.00 - Teknisi memeriksa kondisi barang</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--active"></div>
+          <div class="timeline-content">
+            <h4>Sedang Diperbaiki</h4>
+            <p>03 nov, 15.10 - proses perbaikan</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--pending"></div>
+          <div class="timeline-content">
+            <h4>Pengecekan Akhir</h4>
+            <p>Teknisi memastikan hasil perbaikan</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--pending"></div>
+          <div class="timeline-content">
+            <h4>Servis Selesai</h4>
+            <p>Barang sudah selesai diperbaiki</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="action-stack">
+      <a href="detail-servis.html" id="btnKeDetail" class="btn btn-primary">Detail Servis</a>
+      <div class="action-row-2">
+        <a href="dashboard-pelanggan.html" class="btn btn-outline-dark">Bantuan/FAQ</a>
+        <a href="#hubungi" class="btn btn-outline-dark">Hubungi Admin</a>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <a href="dashboard-pelanggan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="pelacakan.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pelacakan</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

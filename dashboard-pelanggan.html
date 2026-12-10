@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Service Tracer - Beranda Pelanggan</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <header class="dash-topbar">
+      <div>
+        <h1>Service Tracer</h1>
+        <p>Halo, Selamat datang</p>
+      </div>
+      <a href="index.html" class="icon-btn-circle" aria-label="Keluar ke Halaman Awal" title="Kembali ke Awal">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+      </a>
+    </header>
+
+    <section class="card hero-banner">
+      <img src="assets/images/banner-hero.png" alt="Cek status barang" class="hero-banner__img">
+      <h2>Check status barangmu</h2>
+      <p>Lacak progres perbaikan dengan mudah dan cepat.</p>
+    </section>
+
+    <section aria-labelledby="lacak-heading">
+      <h2 id="lacak-heading" class="section-heading" style="margin-top: 0.5rem;">Lacak Servis</h2>
+      <form id="trackForm" novalidate>
+        <div id="errorAlert" class="alert-error" role="alert">
+          Kode resi tidak ditemukan. Periksa resi dan coba lagi (Contoh: <strong>ABC-20261103</strong>).
+        </div>
+        <input 
+          type="text" 
+          id="kodeResiInput" 
+          class="form-input track-input" 
+          placeholder="Masukkan Kode (cth: ABC-20261103)" 
+          autocomplete="off"
+          required
+        >
+        <button type="submit" class="btn btn-primary">Lacak Servis</button>
+      </form>
+    </section>
+
+    <section class="card info-strip" style="margin-top: 1rem;">
+      <div class="info-strip__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+          <path d="M14 8H8"></path>
+          <path d="M16 12H8"></path>
+          <path d="M13 16H8"></path>
+        </svg>
+      </div>
+      <div>
+        <h3>Simpan Kode Servis</h3>
+        <p>Gunakan kode pada nota untuk melacak progres perbaikan barang</p>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Informasi Servis</h2>
+    <div class="grid-2-col">
+      <article class="card article-card">
+        <div class="article-card__top">
+          <span class="badge-pill badge-pill--green">Panduan</span>
+          <span class="article-card__tag">Alur</span>
+        </div>
+        <div class="article-card__body">
+          <img src="assets/images/thumb-panduan.png" alt="Alur Proses Servis" class="article-card__thumb">
+          <div>
+            <h4>Alur Proses Servis</h4>
+            <p>Kenali tahapan perbaikan barang dari penerimaan hingga selesai.</p>
+          </div>
+        </div>
+        <div class="article-card__footer">
+          <a href="#panduan" class="article-card__link">Selengkapnya</a>
+        </div>
+      </article>
+
+      <article class="card article-card">
+        <div class="article-card__top">
+          <span class="badge-pill badge-pill--blue">Layanan</span>
+          <span class="article-card__tag">Jenis</span>
+        </div>
+        <div class="article-card__body">
+          <img src="assets/images/thumb-layanan.png" alt="Jenis Layanan" class="article-card__thumb">
+          <div>
+            <h4>Jenis Layanan</h4>
+            <p>Kenali berbagai perangkat elektronik yang dapat kami perbaiki.</p>
+          </div>
+        </div>
+        <div class="article-card__footer">
+          <a href="#layanan" class="article-card__link">Selengkapnya</a>
+        </div>
+      </article>
+    </div>
+
+    <h2 class="section-heading">Bantuan Pelanggan</h2>
+    <div class="grid-2-col">
+      <div class="card info-strip">
+        <div class="info-strip__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h3>Pertanyaan Umum</h3>
+          <p>Temukan jawaban seputar layanan servis.</p>
+        </div>
+      </div>
+
+      <div class="card info-strip">
+        <div class="info-strip__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+          </svg>
+        </div>
+        <div>
+          <h3>Hubungi Admin</h3>
+          <p>Butuh bantuan? Hubungi tim pelayanan kami.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <a href="dashboard-pelanggan.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Beranda</span>
+    </a>
+    <a href="pelacakan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pelacakan</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

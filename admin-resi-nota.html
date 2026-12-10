@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kode Resi & Nota Servis - TrackingService</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container app-container--no-nav">
+    <header class="page-header">
+      <a href="admin-dashboard.html" class="page-header__back" aria-label="Kembali ke Dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <h1 class="page-header__title">Kode Resi &amp; Nota</h1>
+    </header>
+
+    <!-- Layar Lo-Fi: kode resi.png -->
+    <section class="card" style="text-align: center;">
+      <span class="badge-pill badge-pill--green">Tiket Berhasil Dibuat</span>
+      <div class="resi-highlight-box">
+        <div class="resi-highlight-box__label">Kode Resi Pelacakan</div>
+        <div class="resi-highlight-box__code" id="notaKodeResi">ABC-20261103</div>
+        <p style="font-size: 0.825rem; color: var(--color-text-muted);">Serahkan kode resi ini kepada pelanggan untuk memantau status perbaikan</p>
+      </div>
+
+      <div class="action-row-2 no-print">
+        <button type="button" id="btnCopyResi" class="btn btn-outline-primary btn-sm">Salin Kode Resi</button>
+        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">Cetak Nota</button>
+      </div>
+    </section>
+
+    <!-- Layar Lo-Fi: nota.png -->
+    <section class="nota-paper" id="notaPrintArea">
+      <div class="nota-header">
+        <h2>NOTA TANDA TERIMA SERVIS</h2>
+        <p>TrackingService / Service Tracer Center</p>
+      </div>
+
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-row__label">No. Resi :</span>
+          <span class="kv-row__value" id="notaNoResi">ABC-20261103</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Tanggal Masuk :</span>
+          <span class="kv-row__value" id="notaTglMasuk">03 Nov 2026</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Pelanggan :</span>
+          <span class="kv-row__value" id="notaPelanggan">Budiono siregar</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Perangkat :</span>
+          <span class="kv-row__value" id="notaPerangkat">Laptop KHMG</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Keluhan :</span>
+          <span class="kv-row__value" id="notaKeluhan">Komponen kotor dan pasta kering</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Estimasi Selesai :</span>
+          <span class="kv-row__value" id="notaEstimasi">3 Hari</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label">Estimasi Biaya :</span>
+          <span class="kv-row__value" id="notaBiaya">Rp 130.000</span>
+        </div>
+      </div>
+
+      <div class="repair-note-box">
+        <p style="font-size: 0.78rem; color: var(--color-text-muted); text-align: center;">
+          Simpan nota ini sebagai bukti pengambilan barang. Cek progres secara berkala di aplikasi Service Tracer menggunakan kode resi di atas.
+        </p>
+      </div>
+    </section>
+
+    <div class="action-stack no-print" style="margin-top: 1.25rem;">
+      <a href="admin-dashboard.html" class="btn btn-primary">Kembali ke Daftar Servis</a>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
