@@ -1,7 +1,7 @@
 /* ==========================================================================
    STATE & INTERAKSI TERINTEGRASI (PELANGGAN + ADMIN / TEKNISI)
    Data tiket disimpan di localStorage agar tiket baru dari Admin langsung bisa
-   dilacak di halaman Pelanggan secara real-time!
+   dilacak di halaman Pelanggan secara real-time.
    ========================================================================== */
 
 const STORAGE_KEY = 'tracking_service_tickets_v1';
@@ -14,15 +14,17 @@ const DEFAULT_TICKETS = [
     kategori: 'Laptop',
     barang: 'Laptop KHMG',
     keluhan: 'Komponen kotor dan pasta kering',
+    teknisi: 'Andi Wijaya',
     tglMasuk: '03 nov 2026',
     tglMasukLengkap: '03 November 2026, 11:20 WIB',
-    estimasiTgl: '06 nov 2026',
+    estimasiTgl: 'Minggu, 13 Desember 2026',
     durasi: '3 Hari',
     stage: 3, // 1: Diterima, 2: Pemeriksaan, 3: Diperbaiki, 4: QC, 5: Selesai
     statusLabel: 'Sedang Diperbaiki',
     catatanTeknisi: 'Perangkat sedang dalam proses pemeriksaan dan perbaikan oleh teknisi',
     biayaJasa: 100000,
     biayaPart: 30000,
+    diskon: 0,
     diambil: false,
     lunas: false
   },
@@ -33,15 +35,17 @@ const DEFAULT_TICKETS = [
     kategori: 'Smartphone',
     barang: 'Samsung Galaxy A54',
     keluhan: 'Ganti baterai dan konektor charger',
+    teknisi: 'Andi Wijaya',
     tglMasuk: '04 nov 2026',
     tglMasukLengkap: '04 November 2026, 09:45 WIB',
-    estimasiTgl: '05 nov 2026',
+    estimasiTgl: 'Senin, 14 Desember 2026',
     durasi: '1 Hari',
     stage: 5,
     statusLabel: 'Servis Selesai',
     catatanTeknisi: 'Baterai baru terpasang dan pengujian pengisian daya normal. Barang siap diambil.',
     biayaJasa: 75000,
     biayaPart: 175000,
+    diskon: 10000,
     diambil: false,
     lunas: false
   },
@@ -52,15 +56,17 @@ const DEFAULT_TICKETS = [
     kategori: 'PC Desktop',
     barang: 'PC Rakitan Core i5',
     keluhan: 'Install ulang Windows & pembersihan debu',
+    teknisi: 'Rizky Pratama',
     tglMasuk: '01 nov 2026',
     tglMasukLengkap: '01 November 2026, 14:10 WIB',
-    estimasiTgl: '02 nov 2026',
+    estimasiTgl: 'Selasa, 15 Desember 2026',
     durasi: '1 Hari',
     stage: 5,
     statusLabel: 'Diambil & Lunas',
     catatanTeknisi: 'Sistem operasi terpasang lancar dan suhu stabil.',
     biayaJasa: 120000,
     biayaPart: 0,
+    diskon: 0,
     diambil: true,
     lunas: true
   }
@@ -84,7 +90,14 @@ function saveTickets(tickets) {
 }
 
 function formatRupiah(num) {
-  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+  return 'Rp ' + Math.max(0, Number(num || 0)).toLocaleString('id-ID');
+}
+
+function calcTotal(ticket) {
+  const jasa = Number(ticket.biayaJasa || 0);
+  const part = Number(ticket.biayaPart || 0);
+  const diskon = Number(ticket.diskon || 0);
+  return Math.max(0, jasa + part - diskon);
 }
 
 function getStageText(stage, diambil) {
@@ -138,7 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // A. ALUR PELANGGAN
   // ========================================================================
 
-  // 1. Dashboard Pelanggan: Cari Kode Resi
   const trackForm = document.getElementById('trackForm');
   if (trackForm) {
     trackForm.addEventListener('submit', (e) => {
@@ -159,7 +171,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Halaman Pelacakan Service
   const trackKodeEl = document.getElementById('trackKode');
   if (trackKodeEl) {
     const kodeParam = (params.get('kode') || 'ABC-20261103').toUpperCase();
@@ -180,12 +191,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 3. Halaman Detail Service & Modal Invoice
   const detKodeEl = document.getElementById('detKode');
   if (detKodeEl) {
     const kodeParam = (params.get('kode') || 'ABC-20261103').toUpperCase();
     const ticket = tickets.find(t => t.kode.toUpperCase() === kodeParam) || tickets[0];
-    const total = Number(ticket.biayaJasa) + Number(ticket.biayaPart);
+    const total = calcTotal(ticket);
 
     detKodeEl.textContent = ticket.kode;
     document.getElementById('detChipKategori').textContent = ticket.kategori;
@@ -225,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // B. ALUR ADMIN & TEKNISI
   // ========================================================================
 
-  // 4. Login Admin / Teknisi
+  // 1. Login Admin / Teknisi
   const adminLoginForm = document.getElementById('adminLoginForm');
   if (adminLoginForm) {
     adminLoginForm.addEventListener('submit', (e) => {
@@ -235,6 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const loginError = document.getElementById('loginError');
 
       if (user !== 'admin' || pass !== 'admin123') {
+        loginError.textContent = 'Username atau password salah. Gunakan admin / admin123.';
         loginError.classList.add('show');
         return;
       }
@@ -244,22 +255,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 5. Dashboard Admin: Statistik, Filter & Daftar Tiket
+  // 2. Dashboard Admin: Sorotan, Statistik 2x2, Filter & Daftar Transaksi
   const adminTicketList = document.getElementById('adminTicketList');
   if (adminTicketList) {
     let activeFilter = 'all';
     let searchQuery = '';
 
-    function updateStats(list) {
+    function updateDashboardCards(list) {
       document.getElementById('statTotal').textContent = list.length;
-      document.getElementById('statProses').textContent = list.filter(t => !t.diambil && t.stage < 5).length;
+      document.getElementById('statProses').textContent = list.filter(t => !t.diambil && t.stage <= 3).length;
+      document.getElementById('statPart').textContent = list.filter(t => !t.diambil && t.stage === 4).length;
       document.getElementById('statSelesai').textContent = list.filter(t => !t.diambil && t.stage === 5).length;
-      document.getElementById('statDiambil').textContent = list.filter(t => t.diambil).length;
+
+      const featured = list.find(t => !t.diambil) || list[0];
+      const featCard = document.getElementById('featuredTicketCard');
+      if (featured && featCard) {
+        document.getElementById('featKode').textContent = featured.kode;
+        document.getElementById('featStatus').textContent = getStageText(featured.stage, featured.diambil);
+        document.getElementById('featBarang').textContent = featured.barang;
+        document.getElementById('featNama').textContent = featured.nama;
+        featCard.onclick = () => {
+          window.location.href = `admin-update-status.html?kode=${encodeURIComponent(featured.kode)}`;
+        };
+      }
     }
 
     function renderTickets() {
       const currentTickets = getTickets();
-      updateStats(currentTickets);
+      updateDashboardCards(currentTickets);
 
       const filtered = currentTickets.filter(t => {
         const matchSearch =
@@ -277,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (filtered.length === 0) {
         adminTicketList.innerHTML = `
           <div class="card" style="text-align: center; color: var(--color-text-muted);">
-            Tidak ada data tiket servis yang sesuai filter.
+            Tidak ada data tiket servis yang sesuai pencarian atau filter.
           </div>
         `;
         return;
@@ -286,31 +309,44 @@ document.addEventListener('DOMContentLoaded', () => {
       adminTicketList.innerHTML = filtered.map(t => {
         let badgeClass = 'badge-pill--blue';
         let badgeText = getStageText(t.stage, t.diambil);
-        if (t.diambil) {
-          badgeClass = 'badge-pill--gray';
-        } else if (t.stage === 5) {
+        if (t.diambil || t.lunas) {
           badgeClass = 'badge-pill--green';
+          badgeText = 'Lunas';
+        } else if (t.stage === 5) {
+          badgeClass = 'badge-pill--amber';
+          badgeText = 'Siap Diambil';
         }
 
+        const total = calcTotal(t);
         const actionRight = t.diambil
-          ? `<a href="admin-resi-nota.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-outline-dark btn-sm">Lihat Nota</a>`
+          ? `<a href="admin-nota-pesanan.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-primary btn-sm">Cetak Nota</a>`
           : t.stage === 5
-            ? `<a href="admin-pengambilan.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-success btn-sm">Serahkan Barang</a>`
+            ? `<a href="admin-pengambilan.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-success btn-sm">Serahkan &amp; Lunas</a>`
             : `<a href="admin-update-status.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-primary btn-sm">Update Status</a>`;
 
         return `
           <article class="card ticket-list-card">
             <div class="ticket-list-card__header">
-              <span class="ticket-code">${t.kode}</span>
+              <div>
+                <h3 style="font-size: 0.95rem; font-weight: 800;">${t.nama}</h3>
+                <p style="font-size: 0.8rem; color: var(--color-text-muted);">${t.barang} • ${t.keluhan}</p>
+              </div>
+              <span class="badge-pill badge-pill--blue">${t.kode}</span>
+            </div>
+
+            <div class="ticket-breakdown">
+              <div><span>Biaya Jasa servis</span><span>${formatRupiah(t.biayaJasa)}</span></div>
+              <div><span>Suku Cadang</span><span>${formatRupiah(t.biayaPart)}</span></div>
+              <div><span>Diskon</span><span>${formatRupiah(t.diskon || 0)}</span></div>
+            </div>
+
+            <div class="ticket-total-bar">
               <span class="badge-pill ${badgeClass}">${badgeText}</span>
+              <strong>${formatRupiah(total)}</strong>
             </div>
-            <div class="ticket-list-card__body">
-              <h3>${t.nama} — ${t.barang}</h3>
-              <p>Keluhan: ${t.keluhan}</p>
-              <p style="margin-top: 0.25rem;">Masuk: ${t.tglMasuk} • Total: <strong>${formatRupiah(Number(t.biayaJasa) + Number(t.biayaPart))}</strong></p>
-            </div>
+
             <div class="ticket-list-card__actions">
-              <a href="admin-resi-nota.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-outline-primary btn-sm">Kode Resi &amp; Nota</a>
+              <a href="admin-nota-pesanan.html?kode=${encodeURIComponent(t.kode)}" class="btn btn-outline-primary btn-sm">Lihat Nota</a>
               ${actionRight}
             </div>
           </article>
@@ -335,7 +371,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderTickets();
   }
 
-  // 6. Pembuatan Tiket Servis Baru -> Generate Kode Resi & Nota
+  // 3. Pembuatan Tiket Servis Baru
   const createTicketForm = document.getElementById('createTicketForm');
   if (createTicketForm) {
     createTicketForm.addEventListener('submit', (e) => {
@@ -355,8 +391,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       createError.classList.remove('show');
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const newKode = `SRV-2026${randomNum}`;
+      const randomNum = Math.floor(100 + Math.random() * 900);
+      const newKode = `LDR-20261211-${randomNum}`;
 
       const newTicket = {
         kode: newKode,
@@ -365,15 +401,17 @@ document.addEventListener('DOMContentLoaded', () => {
         kategori,
         barang,
         keluhan,
-        tglMasuk: '10 des 2026',
-        tglMasukLengkap: '10 Desember 2026, 13:30 WIB',
-        estimasiTgl: '13 des 2026',
+        teknisi: 'Andi Wijaya',
+        tglMasuk: '11 des 2026',
+        tglMasukLengkap: '11 Desember 2026, 09:00 WIB',
+        estimasiTgl: 'Minggu, 13 Desember 2026',
         durasi,
         stage: 1,
-        statusLabel: 'Barang Diterima',
+        statusLabel: 'Menunggu Perbaikan',
         catatanTeknisi: 'Barang sudah diterima oleh admin dan masuk antrean pemeriksaan teknisi.',
         biayaJasa: estCost,
         biayaPart: 0,
+        diskon: 0,
         diambil: false,
         lunas: false
       };
@@ -384,33 +422,84 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 7. Halaman Kode Resi & Nota
+  // 4A. Halaman Konfirmasi Kode Resi (admin-resi-nota.html)
   const notaKodeResi = document.getElementById('notaKodeResi');
   if (notaKodeResi) {
     const kodeParam = (params.get('kode') || 'ABC-20261103').toUpperCase();
     const ticket = getTickets().find(t => t.kode.toUpperCase() === kodeParam) || getTickets()[0];
-    const total = Number(ticket.biayaJasa) + Number(ticket.biayaPart);
 
     notaKodeResi.textContent = ticket.kode;
-    document.getElementById('notaNoResi').textContent = ticket.kode;
-    document.getElementById('notaTglMasuk').textContent = ticket.tglMasuk;
-    document.getElementById('notaPelanggan').textContent = ticket.nama;
-    document.getElementById('notaPerangkat').textContent = ticket.barang;
-    document.getElementById('notaKeluhan').textContent = ticket.keluhan;
-    document.getElementById('notaEstimasi').textContent = ticket.durasi;
-    document.getElementById('notaBiaya').textContent = formatRupiah(total);
+    document.getElementById('notaPelangganTop').textContent = ticket.nama;
+    document.getElementById('notaTeleponTop').textContent = ticket.telepon || '-';
+    document.getElementById('notaKategoriTop').textContent = ticket.kategori;
+    document.getElementById('notaPerangkatTop').textContent = ticket.barang;
+    document.getElementById('notaKeluhanTop').textContent = ticket.keluhan;
+    document.getElementById('notaStatusTop').textContent = getStageText(ticket.stage, ticket.diambil);
+
+    const btnLihatNota = document.getElementById('btnLihatNota');
+    if (btnLihatNota) {
+      btnLihatNota.href = `admin-nota-pesanan.html?kode=${encodeURIComponent(ticket.kode)}`;
+    }
 
     const btnCopyResi = document.getElementById('btnCopyResi');
     if (btnCopyResi) {
       btnCopyResi.addEventListener('click', () => {
         navigator.clipboard?.writeText(ticket.kode);
-        btnCopyResi.textContent = 'Kode Tersalin!';
-        setTimeout(() => { btnCopyResi.textContent = 'Salin Kode Resi'; }, 2000);
+        btnCopyResi.textContent = 'Tersalin!';
+        setTimeout(() => { btnCopyResi.textContent = 'Salin'; }, 2000);
       });
     }
   }
 
-  // 8. Halaman Update Status Perbaikan (Alur 2 Admin/Teknisi)
+  // 4B. Halaman Nota Pesanan (admin-nota-pesanan.html)
+  const npDeviceTitle = document.getElementById('npDeviceTitle');
+  if (npDeviceTitle) {
+    const kodeParam = (params.get('kode') || 'ABC-20261103').toUpperCase();
+    const list = getTickets();
+    const ticket = list.find(t => t.kode.toUpperCase() === kodeParam) || list[0];
+    const total = calcTotal(ticket);
+
+    npDeviceTitle.textContent = `Servis ${ticket.barang}`;
+    document.getElementById('npCustomerName').textContent = `Pelanggan : ${ticket.nama}`;
+    document.getElementById('npTicketCode').textContent = `ID : ${ticket.kode}`;
+    document.getElementById('npComplaint').textContent = ticket.keluhan;
+    document.getElementById('npTechnician').textContent = ticket.teknisi || 'Andi Wijaya';
+    document.getElementById('npDurationPill').textContent = `${ticket.durasi} lagi`;
+    document.getElementById('npEstDate').textContent = ticket.estimasiTgl;
+    document.getElementById('npPartCost').textContent = formatRupiah(ticket.biayaPart);
+    document.getElementById('npServiceCost').textContent = formatRupiah(ticket.biayaJasa);
+    document.getElementById('npDiscountCost').textContent = formatRupiah(ticket.diskon || 0);
+    document.getElementById('npTotalCost').textContent = formatRupiah(total);
+
+    const btnBackNota = document.getElementById('btnBackNota');
+    if (btnBackNota) {
+      btnBackNota.href = `admin-resi-nota.html?kode=${encodeURIComponent(ticket.kode)}`;
+    }
+
+    const alertEl = document.getElementById('notaActionAlert');
+    const btnContactTech = document.getElementById('btnContactTech');
+    if (btnContactTech) {
+      btnContactTech.addEventListener('click', () => {
+        const msg = `Halo Teknisi, mohon info progres servis ${ticket.barang} (${ticket.kode}) atas nama ${ticket.nama}.`;
+        navigator.clipboard?.writeText(msg);
+        alertEl.textContent = 'Pesan konfirmasi ke teknisi (Andi Wijaya) berhasil disalin!';
+        alertEl.classList.add('show');
+      });
+    }
+
+    const btnCancelService = document.getElementById('btnCancelService');
+    if (btnCancelService) {
+      btnCancelService.addEventListener('click', () => {
+        const yakin = confirm(`Batalkan pesanan servis ${ticket.kode} (${ticket.barang})?`);
+        if (!yakin) return;
+        const sisa = getTickets().filter(t => t.kode !== ticket.kode);
+        saveTickets(sisa);
+        window.location.href = 'admin-dashboard.html';
+      });
+    }
+  }
+
+  // 5. Halaman Update Status Perbaikan (Progress Bar Kapsul ala Figma + Tahapan)
   const updateStatusForm = document.getElementById('updateStatusForm');
   if (updateStatusForm) {
     const kodeParam = (params.get('kode') || 'ABC-20261103').toUpperCase();
@@ -418,39 +507,90 @@ document.addEventListener('DOMContentLoaded', () => {
     const idx = list.findIndex(t => t.kode.toUpperCase() === kodeParam);
     const ticket = idx !== -1 ? list[idx] : list[0];
 
+    const stageInput = document.getElementById('statusStage');
+    const progressBar = document.getElementById('figmaProgressBar');
+    const progressFill = document.getElementById('figmaProgressFill');
+    const progressText = document.getElementById('progressPercentText');
+    const softPill = document.getElementById('updSoftPill');
+    const stageButtons = document.querySelectorAll('.stage-option');
+
+    function syncStageUI(stageNum) {
+      const s = Math.min(5, Math.max(1, Number(stageNum)));
+      const pct = s * 20;
+      stageInput.value = String(s);
+      progressFill.style.width = `${pct}%`;
+      progressBar.setAttribute('aria-valuenow', String(pct));
+      progressText.textContent = `${pct}%`;
+      softPill.textContent = s === 5 ? 'Selesai' : 'Sedang dikerjakan';
+
+      stageButtons.forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.stage) === s);
+      });
+    }
+
+    function updateProgressFromPointer(clientX) {
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0.2, (clientX - rect.left) / rect.width));
+      const stageFromClick = Math.min(5, Math.max(1, Math.round(ratio * 5)));
+      syncStageUI(stageFromClick);
+    }
+
+    let isDraggingBar = false;
+    progressBar.addEventListener('pointerdown', (e) => {
+      isDraggingBar = true;
+      progressBar.setPointerCapture(e.pointerId);
+      updateProgressFromPointer(e.clientX);
+    });
+    progressBar.addEventListener('pointermove', (e) => {
+      if (isDraggingBar) updateProgressFromPointer(e.clientX);
+    });
+    progressBar.addEventListener('pointerup', () => {
+      isDraggingBar = false;
+    });
+
     document.getElementById('updKode').textContent = ticket.kode;
     document.getElementById('updCurrentBadge').textContent = getStageText(ticket.stage, ticket.diambil);
     document.getElementById('updNama').textContent = ticket.nama;
     document.getElementById('updBarang').textContent = ticket.barang;
     document.getElementById('updKeluhan').textContent = ticket.keluhan;
-    document.getElementById('statusStage').value = String(ticket.stage);
     document.getElementById('techNote').value = ticket.catatanTeknisi;
     document.getElementById('feeService').value = ticket.biayaJasa;
     document.getElementById('feePart').value = ticket.biayaPart;
+    document.getElementById('feeDiscount').value = ticket.diskon || 0;
+    syncStageUI(ticket.stage);
+
+    stageButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        syncStageUI(btn.dataset.stage);
+      });
+    });
 
     function applyStatusUpdate(forceFinish = false) {
-      const stageVal = forceFinish ? 5 : Number(document.getElementById('statusStage').value);
+      const stageVal = forceFinish ? 5 : Number(stageInput.value);
       const noteVal = document.getElementById('techNote').value.trim();
       const jasaVal = Number(document.getElementById('feeService').value) || 0;
       const partVal = Number(document.getElementById('feePart').value) || 0;
+      const diskonVal = Number(document.getElementById('feeDiscount').value) || 0;
 
       ticket.stage = stageVal;
       ticket.statusLabel = getStageText(stageVal, false);
       ticket.catatanTeknisi = noteVal || (stageVal === 5 ? 'Perbaikan selesai, barang siap diambil.' : 'Proses perbaikan berlangsung.');
       ticket.biayaJasa = jasaVal;
       ticket.biayaPart = partVal;
+      ticket.diskon = diskonVal;
 
       if (idx !== -1) {
         list[idx] = ticket;
         saveTickets(list);
       }
 
-      document.getElementById('statusStage').value = String(stageVal);
+      syncStageUI(stageVal);
       document.getElementById('updCurrentBadge').textContent = ticket.statusLabel;
+
       const alertBox = document.getElementById('updateSuccessAlert');
       alertBox.textContent = forceFinish
-        ? 'Status ditandai SELESAI! Barang siap diambil oleh pelanggan.'
-        : 'Progres perbaikan dan catatan teknisi berhasil disimpan!';
+        ? 'Status dikonfirmasi SELESAI (100%)! Barang siap diambil pelanggan.'
+        : 'Perubahan progres dan catatan servis berhasil disimpan!';
       alertBox.classList.add('show');
     }
 
@@ -462,16 +602,29 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('btnMarkFinished').addEventListener('click', () => {
       applyStatusUpdate(true);
     });
+
+    document.getElementById('btnNotifyCustomer').addEventListener('click', () => {
+      const pesan = `Halo ${ticket.nama}, status servis ${ticket.barang} (${ticket.kode}) saat ini: ${getStageText(ticket.stage, ticket.diambil)}. Catatan: ${ticket.catatanTeknisi}`;
+      navigator.clipboard?.writeText(pesan);
+      const alertBox = document.getElementById('updateSuccessAlert');
+      alertBox.textContent = 'Pesan notifikasi pelanggan berhasil disalin ke clipboard!';
+      alertBox.classList.add('show');
+    });
   }
 
-  // 9. Halaman Pengambilan Barang & Pembayaran (Alur 3 Admin/Teknisi)
+  // 6. Halaman Pelanggan Datang, Pelunasan & Konfirmasi "Pesanan Selesai!"
   const pickupSearchForm = document.getElementById('pickupSearchForm');
   if (pickupSearchForm) {
     let activeTicket = null;
 
-    function loadPickupTicket(kodeStr) {
+    function loadPickupTicket(queryStr) {
+      const q = queryStr.trim().toLowerCase();
       const list = getTickets();
-      const found = list.find(t => t.kode.toUpperCase() === kodeStr.toUpperCase());
+      const found = list.find(t =>
+        t.kode.toLowerCase() === q ||
+        t.nama.toLowerCase().includes(q) ||
+        (t.telepon && t.telepon.toLowerCase().includes(q))
+      );
       const errEl = document.getElementById('pickupError');
 
       if (!found) {
@@ -481,17 +634,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
       errEl.classList.remove('show');
       activeTicket = found;
-      const total = Number(found.biayaJasa) + Number(found.biayaPart);
+      const total = calcTotal(found);
 
       document.getElementById('pkKode').textContent = found.kode;
       document.getElementById('pkNama').textContent = found.nama;
+      document.getElementById('pkTelepon').textContent = found.telepon || '-';
       document.getElementById('pkBarang').textContent = found.barang;
-      document.getElementById('pkKeluhan').textContent = found.keluhan;
+      document.getElementById('pkStatusText').textContent = getStageText(found.stage, found.diambil);
+      document.getElementById('pkCatatan').textContent = found.catatanTeknisi;
+      document.getElementById('pkBiayaJasa').textContent = formatRupiah(found.biayaJasa);
+      document.getElementById('pkBiayaPart').textContent = formatRupiah(found.biayaPart);
+      document.getElementById('pkDiskon').textContent = formatRupiah(found.diskon || 0);
       document.getElementById('pkTotal').textContent = formatRupiah(total);
 
       const badge = document.getElementById('pkStatusBadge');
       if (found.diambil) {
-        badge.className = 'badge-pill badge-pill--gray';
+        badge.className = 'badge-pill badge-pill--green';
         badge.textContent = 'Sudah Diambil & Lunas';
       } else if (found.stage === 5) {
         badge.className = 'badge-pill badge-pill--green';
@@ -501,8 +659,9 @@ document.addEventListener('DOMContentLoaded', () => {
         badge.textContent = getStageText(found.stage, false);
       }
 
-      document.getElementById('btnViewNotaPickup').href = `admin-resi-nota.html?kode=${encodeURIComponent(found.kode)}`;
-      document.getElementById('pickupSuccessAlert').classList.remove('show');
+      document.getElementById('btnViewNotaPickup').href = `admin-nota-pesanan.html?kode=${encodeURIComponent(found.kode)}`;
+      document.getElementById('pickupMainView').style.display = 'block';
+      document.getElementById('pickupCompletedView').style.display = 'none';
     }
 
     const initKode = params.get('kode') || 'SRV-20261104';
@@ -519,16 +678,31 @@ document.addEventListener('DOMContentLoaded', () => {
       e.preventDefault();
       if (!activeTicket) return;
 
+      const isLunas = document.getElementById('radioLunas').checked;
       const list = getTickets();
       const idx = list.findIndex(t => t.kode === activeTicket.kode);
+
       if (idx !== -1) {
         list[idx].stage = 5;
         list[idx].diambil = true;
-        list[idx].lunas = true;
-        list[idx].statusLabel = 'Diambil & Lunas';
+        list[idx].lunas = isLunas;
+        list[idx].statusLabel = isLunas ? 'Diambil & Lunas' : 'Diambil (Belum Lunas)';
         saveTickets(list);
-        loadPickupTicket(activeTicket.kode);
-        document.getElementById('pickupSuccessAlert').classList.add('show');
+
+        const updated = list[idx];
+        document.getElementById('doneKode').textContent = updated.kode;
+        document.getElementById('doneNama').textContent = updated.nama;
+        document.getElementById('doneBarang').textContent = updated.barang;
+        document.getElementById('doneJasa').textContent = formatRupiah(updated.biayaJasa);
+        document.getElementById('donePart').textContent = formatRupiah(updated.biayaPart);
+        document.getElementById('doneDiskon').textContent = formatRupiah(updated.diskon || 0);
+        document.getElementById('doneTotal').textContent = formatRupiah(calcTotal(updated));
+        document.getElementById('btnDoneNota').href = `admin-nota-pesanan.html?kode=${encodeURIComponent(updated.kode)}`;
+
+        document.getElementById('pickupSearchSection').style.display = 'none';
+        document.getElementById('pickupMainView').style.display = 'none';
+        document.getElementById('pickupCompletedView').style.display = 'block';
+        document.getElementById('pickupSubtitle').textContent = 'Transaksi selesai & tercatat ke riwayat';
       }
     });
   }

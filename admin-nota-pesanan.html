@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nota Pesanan - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header Nota Pesanan -->
+    <header class="page-header page-header--left no-print">
+      <a href="admin-dashboard.html" id="btnBackNota" class="page-header__back" aria-label="Kembali">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <div class="page-header__text">
+        <h1 class="page-header__title">Nota Pesanan</h1>
+        <p class="page-header__sub">Rincian tagihan Servis</p>
+      </div>
+    </header>
+
+    <!-- Judul Perangkat & Identitas Pelanggan -->
+    <div class="nota-device-bar">
+      <h2 class="nota-device-bar__title" id="npDeviceTitle">Servis Laptop KHMG</h2>
+      <div class="nota-device-bar__meta">
+        <span id="npCustomerName">Pelanggan : Budiono siregar</span>
+        <span id="npTicketCode">ID : ABC-20261103</span>
+      </div>
+    </div>
+
+    <!-- Kartu Keluhan Perangkat -->
+    <section class="card">
+      <h3 class="nota-card-title">Keluhan Perangkat</h3>
+      <p class="nota-card-desc" id="npComplaint">Komponen kotor dan pasta kering</p>
+    </section>
+
+    <!-- Kartu Teknisi Penanggung Jawab -->
+    <section class="card">
+      <h3 class="nota-card-title">Teknisi Penanggung Jawab</h3>
+      <p class="nota-card-desc" id="npTechnician">Andi Wijaya</p>
+    </section>
+
+    <!-- Kartu Estimasi Selesai -->
+    <section class="card">
+      <h3 class="nota-card-title">Estimasi Selesai</h3>
+      <div class="nota-est-row">
+        <span class="estimasi-pill-soft" id="npDurationPill">3 Hari lagi</span>
+        <span class="nota-est-date" id="npEstDate">Minggu, 13 Desember 2026</span>
+      </div>
+    </section>
+
+    <!-- Kartu Rincian Biaya -->
+    <section class="card">
+      <div class="kv-list">
+        <div class="kv-row">
+          <span class="kv-row__label muted">Biaya Suku Cadang</span>
+          <span class="kv-row__value" id="npPartCost">Rp 30.000</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label muted">Jasa Servis</span>
+          <span class="kv-row__value" id="npServiceCost">Rp 100.000</span>
+        </div>
+        <div class="kv-row" id="npDiscountRow">
+          <span class="kv-row__label muted">Diskon</span>
+          <span class="kv-row__value" id="npDiscountCost">Rp 0</span>
+        </div>
+      </div>
+
+      <div class="kv-divider-row">
+        <span class="kv-row__label" style="font-size: 0.95rem;">Total Estimasi</span>
+        <span class="kv-row__value" style="font-weight: 800; font-size: 1.1rem;" id="npTotalCost">Rp 130.000</span>
+      </div>
+    </section>
+
+    <!-- Banner Informasi Pembayaran -->
+    <div class="info-banner-blue no-print">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>Informasi pembayaran</strong>
+        <p>Pembayaran dilakukan saat unit perangkat diserahkan.</p>
+      </div>
+    </div>
+
+    <!-- Alert Feedback Aksi -->
+    <div id="notaActionAlert" class="alert-success no-print" role="status"></div>
+
+    <!-- Tombol Aksi Nota -->
+    <div class="action-stack no-print">
+      <button type="button" onclick="window.print()" class="btn btn-primary">Unduh PDF</button>
+      <button type="button" id="btnContactTech" class="btn btn-outline-muted">Hubungi teknisi</button>
+      <button type="button" id="btnCancelService" class="btn btn-outline-muted">Batalkan Servis</button>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Admin (Tab Transaksi Aktif sesuai Lampiran) -->
+  <nav class="bottom-nav no-print" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -3,87 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kode Resi & Nota Servis - TrackingService</title>
+  <title>Tiket Servis Berhasil Dibuat - Service Tracer</title>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <main class="app-container app-container--no-nav">
-    <header class="page-header">
-      <a href="admin-dashboard.html" class="page-header__back" aria-label="Kembali ke Dashboard">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
+  <main class="app-container">
+    <!-- Hero Konfirmasi Tiket Berhasil Dibuat -->
+    <header class="success-hero">
+      <div class="success-hero__circle">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-      </a>
-      <h1 class="page-header__title">Kode Resi &amp; Nota</h1>
+      </div>
+      <h1>Tiket Servis Berhasil Dibuat</h1>
+      <p>Pesanan servis anda sudah tercatat</p>
     </header>
 
-    <!-- Layar Lo-Fi: kode resi.png -->
-    <section class="card" style="text-align: center;">
-      <span class="badge-pill badge-pill--green">Tiket Berhasil Dibuat</span>
+    <!-- Kartu Kode Resi & Ringkasan Tiket -->
+    <section class="card">
       <div class="resi-highlight-box">
-        <div class="resi-highlight-box__label">Kode Resi Pelacakan</div>
-        <div class="resi-highlight-box__code" id="notaKodeResi">ABC-20261103</div>
-        <p style="font-size: 0.825rem; color: var(--color-text-muted);">Serahkan kode resi ini kepada pelanggan untuk memantau status perbaikan</p>
-      </div>
-
-      <div class="action-row-2 no-print">
-        <button type="button" id="btnCopyResi" class="btn btn-outline-primary btn-sm">Salin Kode Resi</button>
-        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">Cetak Nota</button>
-      </div>
-    </section>
-
-    <!-- Layar Lo-Fi: nota.png -->
-    <section class="nota-paper" id="notaPrintArea">
-      <div class="nota-header">
-        <h2>NOTA TANDA TERIMA SERVIS</h2>
-        <p>TrackingService / Service Tracer Center</p>
+        <div class="resi-highlight-box__label">KODE RESI</div>
+        <div class="resi-highlight-box__row">
+          <span class="resi-highlight-box__code" id="notaKodeResi">ABC-20261103</span>
+          <button type="button" id="btnCopyResi" class="btn-copy-chip" title="Salin Kode Resi">Salin</button>
+        </div>
       </div>
 
       <div class="kv-list">
         <div class="kv-row">
-          <span class="kv-row__label">No. Resi :</span>
-          <span class="kv-row__value" id="notaNoResi">ABC-20261103</span>
+          <span class="kv-row__label muted">Nama Pelanggan</span>
+          <span class="kv-row__value" id="notaPelangganTop">Budiono siregar</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Tanggal Masuk :</span>
-          <span class="kv-row__value" id="notaTglMasuk">03 Nov 2026</span>
+          <span class="kv-row__label muted">Nomor Telepon</span>
+          <span class="kv-row__value" id="notaTeleponTop">081234567890</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Pelanggan :</span>
-          <span class="kv-row__value" id="notaPelanggan">Budiono siregar</span>
+          <span class="kv-row__label muted">Perangkat</span>
+          <span class="kv-row__value" id="notaKategoriTop">Laptop</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Perangkat :</span>
-          <span class="kv-row__value" id="notaPerangkat">Laptop KHMG</span>
+          <span class="kv-row__label muted">Tipe / No. Seri</span>
+          <span class="kv-row__value" id="notaPerangkatTop">Laptop KHMG</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Keluhan :</span>
-          <span class="kv-row__value" id="notaKeluhan">Komponen kotor dan pasta kering</span>
-        </div>
-        <div class="kv-row">
-          <span class="kv-row__label">Estimasi Selesai :</span>
-          <span class="kv-row__value" id="notaEstimasi">3 Hari</span>
-        </div>
-        <div class="kv-row">
-          <span class="kv-row__label">Estimasi Biaya :</span>
-          <span class="kv-row__value" id="notaBiaya">Rp 130.000</span>
+          <span class="kv-row__label muted">Kerusakan</span>
+          <span class="kv-row__value" id="notaKeluhanTop">Komponen kotor dan pasta kering</span>
         </div>
       </div>
 
-      <div class="repair-note-box">
-        <p style="font-size: 0.78rem; color: var(--color-text-muted); text-align: center;">
-          Simpan nota ini sebagai bukti pengambilan barang. Cek progres secara berkala di aplikasi Service Tracer menggunakan kode resi di atas.
-        </p>
+      <div class="kv-divider-row">
+        <span class="kv-row__label">Status</span>
+        <span class="kv-row__value" style="font-weight: 800; color: var(--color-primary);" id="notaStatusTop">Sedang Diperbaiki</span>
       </div>
     </section>
 
-    <div class="action-stack no-print" style="margin-top: 1.25rem;">
-      <a href="admin-dashboard.html" class="btn btn-primary">Kembali ke Daftar Servis</a>
+    <!-- Tombol Aksi -->
+    <div class="action-stack" style="margin-bottom: 1rem;">
+      <a href="admin-nota-pesanan.html" id="btnLihatNota" class="btn btn-primary">Lihat Nota</a>
+      <a href="admin-dashboard.html" class="btn btn-outline-dark">Beranda</a>
+    </div>
+
+    <!-- Banner Info Lacak Pesanan -->
+    <div class="info-banner-soft">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="16" x2="12" y2="12"></line>
+        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+      </svg>
+      <div>
+        <strong>Lacak pesanan kapan saja</strong>
+        <p>Simpan baik-baik kode resi ini sebagai bukti transaksi dan untuk melacak status servis barang Anda.</p>
+      </div>
     </div>
   </main>
+
+  <!-- Bottom Navigation Admin -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
 
   <script src="js/app.js"></script>
 </body>

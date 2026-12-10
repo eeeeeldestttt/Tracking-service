@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAGE-SPECIFIC STYLES (CUSTOMER & ADMIN / TEKNISI)
+   PAGE-SPECIFIC STYLES (PELANGGAN & ADMIN / TEKNISI)
    ========================================================================== */
 
 /* --- LAYAR 01: INDEX / SELAMAT DATANG --- */
@@ -44,6 +44,10 @@
   text-decoration: none;
 }
 
+.role-card__footer a:hover {
+  text-decoration: underline;
+}
+
 /* --- LAYAR 02: DASHBOARD PELANGGAN --- */
 .dash-topbar {
   display: flex;
@@ -53,7 +57,7 @@
 }
 
 .dash-topbar h1 {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 800;
 }
 
@@ -192,6 +196,10 @@
   text-decoration: none;
 }
 
+.article-card__link:hover {
+  text-decoration: underline;
+}
+
 /* --- LAYAR 03: PELACAKAN SERVICE --- */
 .kv-list {
   display: flex;
@@ -212,10 +220,25 @@
   color: var(--color-text-main);
 }
 
-.kv-row__value {
+.kv-row__label.muted {
   font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.kv-row__value {
+  font-weight: 600;
   color: var(--color-text-main);
   text-align: right;
+}
+
+.kv-divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.9rem;
 }
 
 .pill-date {
@@ -263,7 +286,7 @@
   gap: 0.75rem;
 }
 
-/* --- LAYAR 04: DETAIL SERVICE --- */
+/* --- LAYAR 04 & 06: DETAIL SERVICE --- */
 .filter-pills {
   display: flex;
   align-items: center;
@@ -409,65 +432,151 @@
   text-decoration: none;
 }
 
-/* --- ADMIN / TEKNISI PAGES (LO-FI TO HI-FI) --- */
-.stats-grid {
+.forgot-link:hover {
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   HALAMAN ADMIN & TEKNISI
+   ========================================================================== */
+
+.card-section-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  margin-bottom: 0.875rem;
+  color: var(--color-text-main);
+}
+
+.search-input-wrap {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 0.95rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.search-input-field {
+  padding-left: 2.65rem;
+}
+
+/* Kartu Sorotan Perangkat di Dashboard Admin */
+.featured-ticket-card {
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.featured-ticket-card:hover {
+  border-color: var(--color-primary);
+}
+
+.featured-ticket-card__top,
+.featured-ticket-card__bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.featured-ticket-card__top {
+  margin-bottom: 0.65rem;
+}
+
+.featured-ticket-card__media {
+  width: 100%;
+  height: 135px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, #1E293B, #334155);
+  margin-bottom: 0.65rem;
+}
+
+.featured-ticket-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.featured-device-name {
+  font-size: 0.925rem;
+  font-weight: 700;
+}
+
+.featured-cust-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* Grid Statistik 2x2 Admin */
+.admin-stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
 }
 
-@media (min-width: 640px) {
-  .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.stat-card {
+.admin-stat-box {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: 1rem;
   box-shadow: var(--shadow-card);
 }
 
-.stat-card__value {
+.admin-stat-box__title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.admin-stat-box__num {
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-text-main);
+  margin: 0.25rem 0;
   line-height: 1.2;
 }
 
-.stat-card__label {
-  font-size: 0.78rem;
+.admin-stat-box__num small {
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--color-text-muted);
-  margin-top: 0.25rem;
 }
 
-.search-filter-bar {
+.admin-stat-box__sub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.section-split-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
 }
 
-@media (min-width: 640px) {
-  .search-filter-bar {
-    flex-direction: row;
-  }
+.section-split-header h2,
+.section-split-header span {
+  font-size: 0.95rem;
+  font-weight: 800;
 }
 
+/* Filter Tabs */
 .filter-tabs {
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding-bottom: 0.35rem;
+  padding-bottom: 0.25rem;
   margin-bottom: 1rem;
 }
 
 .filter-tab {
-  padding: 0.4rem 0.9rem;
+  padding: 0.45rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -477,6 +586,7 @@
   color: var(--color-text-muted);
   cursor: pointer;
   white-space: nowrap;
+  transition: all 0.18s;
 }
 
 .filter-tab.active {
@@ -485,28 +595,26 @@
   color: #FFFFFF;
 }
 
-.ticket-list-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
+/* Kartu Tiket & Transaksi di Admin */
 .ticket-list-card__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .ticket-code {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-text-main);
+  letter-spacing: 0.02em;
 }
 
 .ticket-list-card__body h3 {
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
+  margin-bottom: 0.2rem;
 }
 
 .ticket-list-card__body p {
@@ -514,75 +622,405 @@
   color: var(--color-text-muted);
 }
 
-.ticket-list-card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
+.ticket-breakdown {
+  margin-top: 0.75rem;
   padding-top: 0.65rem;
-  border-top: 1px solid var(--color-border);
-}
-
-/* Resi Generated Box */
-.resi-highlight-box {
-  background-color: var(--color-primary-soft);
-  border: 2px dashed var(--color-primary);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem 1rem;
-  text-align: center;
-  margin: 1rem 0;
-}
-
-.resi-highlight-box__label {
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-primary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.resi-highlight-box__code {
-  font-size: 1.65rem;
-  font-weight: 800;
-  color: var(--color-text-main);
-  letter-spacing: 0.04em;
-  margin: 0.35rem 0;
-}
-
-/* Nota / Struk Print Box */
-.nota-paper {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-card);
-}
-
-.nota-header {
-  text-align: center;
-  padding-bottom: 1rem;
-  margin-bottom: 1rem;
-  border-bottom: 1.5px dashed var(--color-border);
-}
-
-.nota-header h2 {
-  font-size: 1.15rem;
-  font-weight: 800;
-}
-
-.nota-header p {
+  border-top: 1px dashed var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
   font-size: 0.8rem;
   color: var(--color-text-muted);
 }
 
+.ticket-breakdown div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ticket-total-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.ticket-total-bar strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.ticket-list-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+/* Pill Role Admin & Auto Resi Notice */
+.role-pill-badge {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  padding: 0.4rem 1.1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.825rem;
+  font-weight: 700;
+}
+
+.auto-resi-notice {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* Halaman Konfirmasi Kode Resi */
+.success-hero {
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+
+.success-hero__circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.875rem;
+}
+
+.success-hero h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.success-hero p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.resi-highlight-box {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.resi-highlight-box__label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.resi-highlight-box__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.resi-highlight-box__code {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.btn-copy-chip {
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.info-banner-soft {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.8rem;
+  color: var(--color-text-main);
+}
+
+.info-banner-soft p {
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+  line-height: 1.4;
+}
+
+/* Halaman Nota Pesanan (admin-nota-pesanan.html) */
+.nota-device-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.nota-device-bar__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.nota-device-bar__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.nota-card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 0.35rem;
+}
+
+.nota-card-desc {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+
+.nota-est-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.estimasi-pill-soft {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-main);
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.nota-est-date {
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.info-banner-blue {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  background-color: #E8EEF9;
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+}
+
+.info-banner-blue strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+
+.info-banner-blue p {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.btn-outline-muted {
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  border: 1.25px solid #94A3B8;
+  font-weight: 600;
+}
+
+.btn-outline-muted:hover {
+  border-color: var(--color-text-main);
+  color: var(--color-text-main);
+}
+
+/* Halaman Update Status: Progress Bar Kapsul ala Figma & Tahapan */
+.close-btn-square {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-text-main);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.progress-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+
+.soft-status-pill {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.figma-progress-bar {
+  width: 100%;
+  height: 28px;
+  background-color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.figma-progress-bar__fill {
+  height: 100%;
+  width: 40%;
+  background-color: #FFFFFF;
+  border-radius: var(--radius-pill);
+  transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stage-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.stage-option {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: var(--color-surface-muted);
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.stage-option strong {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-text-main);
+}
+
+.stage-option span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin-top: 0.1rem;
+}
+
+.stage-option.active {
+  background-color: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.stage-option.active strong {
+  color: var(--color-primary);
+}
+
+/* Halaman Pengambilan & Pelunasan */
+.page-header--left {
+  justify-content: flex-start;
+  gap: 0.875rem;
+}
+
+.page-header--left .page-header__back {
+  position: static;
+}
+
+.page-header__sub {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.pay-check-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pay-check-row input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primary);
+}
+
+.summary-mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-mini-box {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.summary-mini-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.summary-mini-box strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
 @media print {
-  .no-print, .bottom-nav, .page-header__back {
+  .no-print, .bottom-nav {
     display: none !important;
   }
-  body {
-    background-color: #FFFFFF;
-  }
   .app-container {
-    padding: 0;
-    max-width: 100%;
+    padding: 0 !important;
+    max-width: 100% !important;
   }
 }

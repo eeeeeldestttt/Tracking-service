@@ -3,24 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Update Status Perbaikan - TrackingService</title>
+  <title>Update Status Perbaikan - Service Tracer</title>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/pages.css">
 </head>
 <body>
-  <main class="app-container app-container--no-nav">
-    <header class="page-header">
-      <a href="admin-dashboard.html" class="page-header__back" aria-label="Kembali ke Dashboard">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
+  <main class="app-container">
+    <!-- Header Update Status + Tombol Tutup [X] -->
+    <header class="dash-topbar">
+      <div>
+        <h1>Update Status</h1>
+        <p>Perbarui progres pesanan</p>
+      </div>
+      <a href="admin-dashboard.html" class="close-btn-square" aria-label="Tutup dan kembali" title="Tutup">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
       </a>
-      <h1 class="page-header__title">Update Status Perbaikan</h1>
     </header>
 
-    <!-- Info Tiket yang Dipilih -->
+    <!-- Kartu Ringkasan Tiket -->
     <section class="card">
       <div class="ticket-list-card__header" style="margin-bottom: 0.65rem;">
         <span class="ticket-code" id="updKode">ABC-20261103</span>
@@ -28,62 +32,146 @@
       </div>
       <div class="kv-list">
         <div class="kv-row">
-          <span class="kv-row__label">Pelanggan :</span>
+          <span class="kv-row__label muted">Pelanggan :</span>
           <span class="kv-row__value" id="updNama">Budiono siregar</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Perangkat :</span>
+          <span class="kv-row__label muted">Perangkat :</span>
           <span class="kv-row__value" id="updBarang">Laptop KHMG</span>
         </div>
         <div class="kv-row">
-          <span class="kv-row__label">Keluhan :</span>
+          <span class="kv-row__label muted">Keluhan :</span>
           <span class="kv-row__value" id="updKeluhan">Komponen kotor dan pasta kering</span>
         </div>
       </div>
     </section>
 
-    <!-- Form Update Status & Catatan Teknisi (Lo-Fi: update Status.png & Status selesai.png) -->
-    <section class="card">
-      <form id="updateStatusForm" novalidate>
-        <div id="updateSuccessAlert" class="alert-success" role="status">
-          Status perbaikan dan catatan teknisi berhasil disimpan!
+    <!-- Form Update Progres, Tahapan, Catatan & Biaya -->
+    <form id="updateStatusForm" novalidate>
+      <div id="updateSuccessAlert" class="alert-success" role="status">
+        Status perbaikan dan catatan teknisi berhasil disimpan!
+      </div>
+
+      <!-- Progres Pengerjaan (%) sesuai desain Figma -->
+      <div class="form-group">
+        <div class="progress-header-row">
+          <label class="form-label form-label--normal" style="margin: 0; font-weight: 700;">
+            Progres Pengerjaan (<span id="progressPercentText">40%</span>)
+          </label>
+          <span class="soft-status-pill" id="updSoftPill">Sedang dikerjakan</span>
         </div>
 
-        <div class="form-group">
-          <label for="statusStage" class="form-label form-label--normal">Tahap Status Perbaikan</label>
-          <select id="statusStage" class="form-select">
-            <option value="1">1. Barang Diterima</option>
-            <option value="2">2. Pemeriksaan Teknisi</option>
-            <option value="3" selected>3. Sedang Diperbaiki</option>
-            <option value="4">4. Pengecekan Akhir (QC)</option>
-            <option value="5">5. Servis Selesai (Barang Siap Diambil)</option>
-          </select>
+        <div
+          class="figma-progress-bar"
+          id="figmaProgressBar"
+          role="slider"
+          aria-label="Progres Pengerjaan"
+          aria-valuemin="20"
+          aria-valuemax="100"
+          aria-valuenow="40"
+          tabindex="0"
+        >
+          <div class="figma-progress-bar__fill" id="figmaProgressFill" style="width: 40%;"></div>
         </div>
+      </div>
 
+      <!-- Tahapan Servis Interaktif (Klik untuk memilih tahap) -->
+      <div class="form-group">
+        <label class="form-label form-label--normal">Tahapan Servis</label>
+        <input type="hidden" id="statusStage" value="3">
+        <div class="card" style="padding: 0.75rem; margin-bottom: 0;">
+          <div class="stage-selector-list" id="stageSelectorList">
+            <button type="button" class="stage-option" data-stage="1" data-percent="20">
+              <strong>1. Barang Diterima</strong>
+              <span>Perangkat sudah diterima oleh teknisi</span>
+            </button>
+            <button type="button" class="stage-option" data-stage="2" data-percent="40">
+              <strong>2. Pemeriksaan Teknisi</strong>
+              <span>Perangkat sedang dicek kondisi kerusakannya</span>
+            </button>
+            <button type="button" class="stage-option active" data-stage="3" data-percent="60">
+              <strong>3. Sedang Diperbaiki</strong>
+              <span>Perangkat sedang dalam proses servis</span>
+            </button>
+            <button type="button" class="stage-option" data-stage="4" data-percent="80">
+              <strong>4. Pengecekan Akhir (QC)</strong>
+              <span>Teknisi memastikan kualitas hasil perbaikan</span>
+            </button>
+            <button type="button" class="stage-option" data-stage="5" data-percent="100">
+              <strong>5. Servis Selesai</strong>
+              <span>Barang sudah selesai diperbaiki dan siap diambil</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Catatan Servis & Rincian Biaya -->
+      <section class="card">
         <div class="form-group">
-          <label for="techNote" class="form-label form-label--normal">Catatan Teknisi (Tampil di Pelanggan)</label>
+          <label for="techNote" class="form-label form-label--normal">Catatan Servis (Tampil di Pelanggan)</label>
           <textarea id="techNote" class="form-textarea" placeholder="Contoh: Pembersihan kipas dan penggantian thermal paste selesai..."></textarea>
         </div>
 
         <div class="grid-2-col">
           <div class="form-group">
             <label for="feeService" class="form-label form-label--normal">Biaya Jasa (Rp)</label>
-            <input type="number" id="feeService" class="form-input" value="100000">
+            <input type="number" id="feeService" class="form-input" value="100000" min="0">
           </div>
 
           <div class="form-group">
             <label for="feePart" class="form-label form-label--normal">Biaya Suku Cadang (Rp)</label>
-            <input type="number" id="feePart" class="form-input" value="30000">
+            <input type="number" id="feePart" class="form-input" value="30000" min="0">
           </div>
         </div>
 
-        <div class="action-stack">
-          <button type="submit" class="btn btn-primary">Simpan Progres &amp; Status</button>
-          <button type="button" id="btnMarkFinished" class="btn btn-success">Tandai Perbaikan Selesai</button>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="feeDiscount" class="form-label form-label--normal">Diskon (Rp) — Opsional</label>
+          <input type="number" id="feeDiscount" class="form-input" value="0" min="0">
         </div>
-      </form>
-    </section>
+      </section>
+
+      <!-- Tombol Simpan & Konfirmasi Selesai -->
+      <div class="action-stack">
+        <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+        <!-- <button type="button" id="btnMarkFinished" class="btn btn-success">Konfirmasi &amp; Selesai</button>
+        <button type="button" id="btnNotifyCustomer" class="btn btn-outline-primary">Kirim Notifikasi Pelanggan</button> -->
+      </div>
+
+      <div class="auto-resi-notice" style="margin-top: 0.875rem;">
+        Pembaruan status akan otomatis dikirim ke pelanggan
+      </div>
+    </form>
   </main>
+
+  <!-- Bottom Navigation Admin -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
 
   <script src="js/app.js"></script>
 </body>
