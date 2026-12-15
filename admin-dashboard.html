@@ -24,14 +24,10 @@
       </a>
     </header>
 
-    <!-- Tombol Utama Buat Pesanan -->
+    <!-- Tombol Utama Buat Tiket Servis (Sesuai Figma) -->
     <div style="margin-bottom: 1rem;">
       <a href="admin-tambah-servis.html" class="btn btn-primary">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="5" x2="12" y2="19"></line>
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-        </svg>
-        <span>Buat Pesanan</span>
+        <span>Buat Tiket Servis</span>
       </a>
     </div>
 
@@ -49,18 +45,18 @@
       >
     </div>
 
-    <!-- Kartu Sorotan Perangkat Terbaru -->
+    <!-- Kartu Sorotan Perangkat Terbaru (LDR2-089 | Selesai | Digicam | Michele) -->
     <section class="card featured-ticket-card" id="featuredTicketCard" aria-label="Sorotan Servis">
       <div class="featured-ticket-card__top">
-        <span class="ticket-code" id="featKode">ABC-20261103</span>
-        <span class="badge-pill badge-pill--blue" id="featStatus">Sedang Diperbaiki</span>
+        <span class="ticket-code" id="featKode">LDR2-089</span>
+        <span class="featured-status-label" id="featStatus">Selesai</span>
       </div>
       <div class="featured-ticket-card__media">
-        <img src="assets/images/laptop-detail.png" alt="Perangkat Servis" onerror="this.style.display='none'">
+        <img id="featImg" src="assets/images/banner-hero.png" alt="Perangkat Servis" onerror="this.style.display='none'">
       </div>
       <div class="featured-ticket-card__bottom">
-        <span class="featured-device-name" id="featBarang">Laptop KHMG</span>
-        <span class="featured-cust-name" id="featNama">Budiono siregar</span>
+        <span class="featured-device-name" id="featBarang">Digicam</span>
+        <span class="featured-cust-name" id="featNama">Michele</span>
       </div>
     </section>
 
@@ -77,7 +73,7 @@
         <div class="admin-stat-box__sub">Di Workshop</div>
       </div>
       <div class="admin-stat-box">
-        <div class="admin-stat-box__title">Tunggu QC / Part</div>
+        <div class="admin-stat-box__title">Tunggu Part</div>
         <div class="admin-stat-box__num"><span id="statPart">0</span> <small>Unit</small></div>
         <div class="admin-stat-box__sub">Perlu tindakan</div>
       </div>
@@ -88,10 +84,10 @@
       </div>
     </section>
 
-    <!-- Header Daftar Transaksi & Filter -->
+    <!-- Header Daftar Transaksi & Filter (Pembayaran | Transaksi) -->
     <section aria-label="Daftar Pesanan dan Transaksi">
       <div class="section-split-header">
-        <h2>Pembayaran &amp; Servis</h2>
+        <h2>Pembayaran</h2>
         <span>Transaksi</span>
       </div>
 
@@ -107,7 +103,7 @@
     </section>
   </main>
 
-  <!-- Bottom Navigation Admin (3 Menu Utama sesuai Desain) -->
+  <!-- Bottom Navigation Admin -->
   <nav class="bottom-nav" aria-label="Navigasi Admin">
     <a href="admin-dashboard.html" class="nav-item active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

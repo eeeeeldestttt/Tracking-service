@@ -10,7 +10,7 @@
 </head>
 <body>
   <main class="app-container">
-    <!-- Header Buat Tiket Servis -->
+    <!-- Header Buat Tiket Servis (nujma_pembuatan tiket servic.png) -->
     <header class="dash-topbar">
       <div>
         <h1>Buat Tiket Servis</h1>
@@ -38,23 +38,21 @@
           <input type="tel" id="custPhone" class="form-input" placeholder="Masukkan nomor WhatsApp/HP">
         </div>
 
-        <div class="grid-2-col">
-          <div class="form-group">
-            <label for="deviceType" class="form-label form-label--normal">Jenis Perangkat</label>
-            <select id="deviceType" class="form-select">
-              <option value="Laptop">Laptop</option>
-              <option value="PC Desktop">PC Desktop</option>
-              <option value="Smartphone">Smartphone</option>
-              <option value="Kamera / Digicam">Kamera / Digicam</option>
-              <option value="Printer">Printer</option>
-              <option value="Elektronik Lainnya">Elektronik Lainnya</option>
-            </select>
-          </div>
+        <div class="form-group">
+          <label for="deviceType" class="form-label form-label--normal">Jenis Perangkat</label>
+          <input type="text" id="deviceType" list="deviceTypeSuggestions" class="form-input" placeholder="contoh: Laptop Lenovo" required>
+          <datalist id="deviceTypeSuggestions">
+            <option value="Laptop Lenovo"></option>
+            <option value="Smartphone"></option>
+            <option value="PC Desktop"></option>
+            <option value="DigiCam"></option>
+            <option value="Printer"></option>
+          </datalist>
+        </div>
 
-          <div class="form-group">
-            <label for="deviceName" class="form-label form-label--normal">Merek &amp; Tipe</label>
-            <input type="text" id="deviceName" class="form-input" placeholder="Masukkan merek dan tipe" required>
-          </div>
+        <div class="form-group">
+          <label for="deviceName" class="form-label form-label--normal">Merek &amp; Tipe</label>
+          <input type="text" id="deviceName" class="form-input" placeholder="Masukkan merek dan tipe" required>
         </div>
 
         <div class="form-group" style="margin-bottom: 0;">
@@ -85,12 +83,7 @@
         </div>
       </section>
 
-      <!-- Kotak Info Resi Otomatis -->
-      <div class="auto-resi-notice">
-        Kode resi akan dibuat otomatis oleh sistem setelah menekan Tambah servis
-      </div>
-
-      <!-- Tombol Aksi Utama -->
+      <!-- Tombol Aksi Utama (Tambah Servis & Batal) -->
       <div class="action-stack">
         <button type="submit" class="btn btn-primary">Tambah Servis</button>
         <a href="admin-dashboard.html" class="btn btn-outline-dark">Batal</a>

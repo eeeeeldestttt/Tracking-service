@@ -27,7 +27,7 @@ img, svg {
   width: 100%;
   min-height: 100vh;
   margin: 0 auto;
-  padding: 1.5rem 1.125rem 6.5rem;
+  padding: 1.5rem 1.125rem 6.75rem;
 }
 
 .app-container--no-nav {
@@ -43,7 +43,7 @@ img, svg {
 @media (min-width: 768px) {
   .app-container {
     max-width: 760px;
-    padding: 2.5rem 2rem 7rem;
+    padding: 2.5rem 2rem 7.25rem;
   }
   .app-container--narrow {
     max-width: 480px;
@@ -56,15 +56,15 @@ img, svg {
   align-items: center;
   justify-content: center;
   position: relative;
-  margin-bottom: 1.5rem;
-  min-height: 40px;
+  margin-bottom: 1.35rem;
+  min-height: 42px;
 }
 
 .page-header__back {
   position: absolute;
   left: 0;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-md);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -73,6 +73,7 @@ img, svg {
   justify-content: center;
   color: var(--color-text-main);
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.2s;
 }
 
@@ -81,9 +82,10 @@ img, svg {
 }
 
 .page-header__title {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--color-text-main);
+  line-height: 1.25;
 }
 
 /* Card Standar */
@@ -103,9 +105,9 @@ img, svg {
   justify-content: center;
   gap: 0.5rem;
   width: 100%;
-  padding: 0.875rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.975rem;
   font-weight: 600;
   border-radius: var(--radius-md);
   cursor: pointer;
@@ -116,7 +118,7 @@ img, svg {
 }
 
 .btn-sm {
-  padding: 0.55rem 0.875rem;
+  padding: 0.55rem 0.95rem;
   font-size: 0.825rem;
   border-radius: var(--radius-sm);
 }
@@ -131,12 +133,12 @@ img, svg {
 }
 
 .btn-success {
-  background-color: #15803D;
+  background-color: #109B68;
   color: #FFFFFF;
 }
 
 .btn-success:hover {
-  background-color: #166534;
+  background-color: #0D8056;
 }
 
 .btn-outline-primary {
@@ -146,12 +148,12 @@ img, svg {
 }
 
 .btn-outline-primary:hover {
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary-tint);
 }
 
 .btn-outline-dark {
   background-color: var(--color-surface);
-  border-color: var(--color-border-dark);
+  border: 1.25px solid var(--color-border-dark);
   color: var(--color-text-main);
 }
 
@@ -161,7 +163,7 @@ img, svg {
 
 /* Form Input */
 .form-group {
-  margin-bottom: 1.125rem;
+  margin-bottom: 1.05rem;
 }
 
 .form-label {
@@ -183,7 +185,7 @@ img, svg {
 
 .form-input, .form-select, .form-textarea {
   width: 100%;
-  padding: 0.825rem 1rem;
+  padding: 0.85rem 1rem;
   font-family: inherit;
   font-size: 0.925rem;
   background-color: var(--color-surface);
@@ -200,7 +202,7 @@ img, svg {
 }
 
 .form-input::placeholder, .form-textarea::placeholder {
-  color: var(--color-text-light);
+  color: var(--color-text-muted);
 }
 
 .form-input:focus, .form-select:focus, .form-textarea:focus {
@@ -245,10 +247,12 @@ img, svg {
 .badge-pill {
   display: inline-flex;
   align-items: center;
-  padding: 0.25rem 0.8rem;
+  justify-content: center;
+  padding: 0.25rem 0.9rem;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .badge-pill--green {
@@ -336,7 +340,7 @@ img, svg {
   margin-top: 0.15rem;
 }
 
-/* Bottom Navigation */
+/* Bottom Navigation (Sesuai Figma dengan Active Pill & Bar Indikator) */
 .bottom-nav {
   position: fixed;
   bottom: 0.75rem;
@@ -350,38 +354,41 @@ img, svg {
   padding: 0.45rem;
   display: flex;
   justify-content: space-around;
+  gap: 0.35rem;
   box-shadow: var(--shadow-float);
   z-index: 50;
 }
 
 .nav-item {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 0.2rem;
-  padding: 0.5rem 1.25rem;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius-md);
   text-decoration: none;
   color: var(--color-text-muted);
   font-size: 0.75rem;
   font-weight: 500;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .nav-item svg {
-  width: 22px;
-  height: 22px;
+  width: 21px;
+  height: 21px;
 }
 
 .nav-item.active {
-  background-color: var(--color-surface-muted);
+  background-color: #E6ECF5;
   color: var(--color-text-main);
   font-weight: 700;
 }
 
 .nav-item.active::after {
   content: '';
-  width: 24px;
+  width: 22px;
   height: 3px;
   background-color: var(--color-text-main);
   border-radius: var(--radius-pill);

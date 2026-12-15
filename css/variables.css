@@ -2,15 +2,16 @@
    DESIGN TOKENS - TRACKINGSERVICE / SERVICE TRACER (CUSTOMER + ADMIN)
    ========================================================================== */
 :root {
-  /* Warna Utama & Aksen */
+  /* Warna Utama & Aksen (Sesuai Figma) */
   --color-primary: #1D43B8;
   --color-primary-hover: #163596;
-  --color-primary-soft: #DCE8FD;
+  --color-primary-soft: #C7DCFE;
+  --color-primary-tint: #E8EEF9;
   --color-primary-text: #2563EB;
 
   /* Warna Badge & Status */
-  --color-badge-green-bg: #BBE8D8;
-  --color-badge-green-text: #166534;
+  --color-badge-green-bg: #B2EBD7;
+  --color-badge-green-text: #109B68;
   --color-warning: #C25E00;
   --color-warning-bg: #FEF3C7;
   --color-danger: #DC2626;
@@ -20,9 +21,9 @@
   --color-bg: #F3F6FA;
   --color-surface: #FFFFFF;
   --color-surface-muted: #EFEFEF;
-  --color-pill-gray: #DCDCDC;
+  --color-pill-gray: #E5E7EB;
   --color-border: #E2E8F0;
-  --color-border-dark: #1E293B;
+  --color-border-dark: #0F172A;
 
   /* Warna Teks */
   --color-text-main: #0F172A;

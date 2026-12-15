@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAGE-SPECIFIC STYLES (PELANGGAN & ADMIN / TEKNISI)
+   PAGE-SPECIFIC STYLES (PELANGGAN & ADMIN / TEKNISI - SESUAI FIGMA)
    ========================================================================== */
 
 /* --- LAYAR 01: INDEX / SELAMAT DATANG --- */
@@ -48,7 +48,7 @@
   text-decoration: underline;
 }
 
-/* --- LAYAR 02: DASHBOARD PELANGGAN --- */
+/* --- LAYAR 02: DASHBOARD PELANGGAN & TOPBAR UMUM --- */
 .dash-topbar {
   display: flex;
   align-items: center;
@@ -57,18 +57,20 @@
 }
 
 .dash-topbar h1 {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
   font-weight: 800;
+  line-height: 1.2;
 }
 
 .dash-topbar p {
   font-size: 0.875rem;
   color: var(--color-text-muted);
+  margin-top: 0.15rem;
 }
 
 .icon-btn-circle {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -78,6 +80,7 @@
   color: var(--color-text-main);
   cursor: pointer;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .hero-banner__img {
@@ -200,7 +203,7 @@
   text-decoration: underline;
 }
 
-/* --- LAYAR 03: PELACAKAN SERVICE --- */
+/* --- KEY-VALUE ROWS & DIVIDERS --- */
 .kv-list {
   display: flex;
   flex-direction: column;
@@ -235,10 +238,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 0.75rem;
-  margin-top: 0.75rem;
+  padding-top: 0.85rem;
+  margin-top: 0.85rem;
   border-top: 1px solid var(--color-border);
-  font-size: 0.9rem;
+  font-size: 0.925rem;
 }
 
 .pill-date {
@@ -265,7 +268,7 @@
 }
 
 .repair-note-box__content {
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary-tint);
   border-radius: var(--radius-md);
   padding: 0.875rem 1rem;
   font-size: 0.85rem;
@@ -286,7 +289,7 @@
   gap: 0.75rem;
 }
 
-/* --- LAYAR 04 & 06: DETAIL SERVICE --- */
+/* --- DETAIL SERVICE PELANGGAN --- */
 .filter-pills {
   display: flex;
   align-items: center;
@@ -306,7 +309,7 @@
 }
 
 .chip--active {
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary-tint);
   border-color: transparent;
   color: var(--color-primary-text);
   flex: 1;
@@ -335,7 +338,7 @@
 
 .device-photo {
   width: 100%;
-  height: 185px;
+  height: 180px;
   object-fit: cover;
   border-radius: var(--radius-md);
   margin-bottom: 1rem;
@@ -399,17 +402,17 @@
   margin-top: 0.25rem;
 }
 
-/* --- LAYAR 05: LOGIN ADMIN --- */
+/* --- LAYAR 05: LOGIN ADMIN (Fija_05_login admin.png) --- */
 .login-brand-box {
-  width: 68px;
-  height: 68px;
-  border-radius: var(--radius-lg);
-  background-color: var(--color-text-main);
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background-color: #0F172A;
   color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1rem;
+  margin-bottom: 1.125rem;
 }
 
 .login-title {
@@ -420,16 +423,17 @@
 .login-subtitle {
   font-size: 0.875rem;
   color: var(--color-text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .forgot-link {
   display: block;
   text-align: center;
-  margin-top: 1rem;
+  margin: 0.85rem 0 1.25rem;
   font-size: 0.85rem;
   color: var(--color-text-muted);
   text-decoration: none;
+  cursor: pointer;
 }
 
 .forgot-link:hover {
@@ -437,11 +441,11 @@
 }
 
 /* ==========================================================================
-   HALAMAN ADMIN & TEKNISI
+   HALAMAN ADMIN & TEKNISI (SESUAI 10 LAYAR FIGMA)
    ========================================================================== */
 
 .card-section-title {
-  font-size: 0.95rem;
+  font-size: 0.975rem;
   font-weight: 800;
   margin-bottom: 0.875rem;
   color: var(--color-text-main);
@@ -465,7 +469,7 @@
   padding-left: 2.65rem;
 }
 
-/* Kartu Sorotan Perangkat di Dashboard Admin */
+/* Kartu Sorotan Perangkat di Dashboard Admin (saskia_dasboard admin.png) */
 .featured-ticket-card {
   cursor: pointer;
   transition: border-color 0.2s, transform 0.15s;
@@ -483,16 +487,22 @@
 }
 
 .featured-ticket-card__top {
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+}
+
+.featured-status-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
 }
 
 .featured-ticket-card__media {
   width: 100%;
-  height: 135px;
+  height: 150px;
   border-radius: var(--radius-md);
   overflow: hidden;
   background: linear-gradient(135deg, #1E293B, #334155);
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
 }
 
 .featured-ticket-card__media img {
@@ -502,13 +512,13 @@
 }
 
 .featured-device-name {
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .featured-cust-name {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 700;
   color: var(--color-text-muted);
 }
 
@@ -524,7 +534,7 @@
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  padding: 1rem;
+  padding: 1rem 1.1rem;
   box-shadow: var(--shadow-card);
 }
 
@@ -535,7 +545,7 @@
 }
 
 .admin-stat-box__num {
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   font-weight: 800;
   color: var(--color-text-main);
   margin: 0.25rem 0;
@@ -543,7 +553,7 @@
 }
 
 .admin-stat-box__num small {
-  font-size: 0.8rem;
+  font-size: 0.825rem;
   font-weight: 600;
   color: var(--color-text-muted);
 }
@@ -562,7 +572,7 @@
 
 .section-split-header h2,
 .section-split-header span {
-  font-size: 0.95rem;
+  font-size: 0.975rem;
   font-weight: 800;
 }
 
@@ -576,7 +586,7 @@
 }
 
 .filter-tab {
-  padding: 0.45rem 0.9rem;
+  padding: 0.425rem 0.9rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
@@ -598,38 +608,27 @@
 /* Kartu Tiket & Transaksi di Admin */
 .ticket-list-card__header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
 
 .ticket-code {
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 800;
   color: var(--color-text-main);
-  letter-spacing: 0.02em;
-}
-
-.ticket-list-card__body h3 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 0.2rem;
-}
-
-.ticket-list-card__body p {
-  font-size: 0.825rem;
-  color: var(--color-text-muted);
+  letter-spacing: 0.01em;
 }
 
 .ticket-breakdown {
-  margin-top: 0.75rem;
+  margin-top: 0.65rem;
   padding-top: 0.65rem;
   border-top: 1px dashed var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.8rem;
+  gap: 0.35rem;
+  font-size: 0.825rem;
   color: var(--color-text-muted);
 }
 
@@ -642,8 +641,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 0.65rem;
-  padding-top: 0.65rem;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
   border-top: 1px solid var(--color-border);
 }
 
@@ -663,10 +662,11 @@
 .role-pill-badge {
   background-color: var(--color-primary-soft);
   color: var(--color-primary-text);
-  padding: 0.4rem 1.1rem;
+  padding: 0.38rem 1.25rem;
   border-radius: var(--radius-pill);
-  font-size: 0.825rem;
+  font-size: 0.8rem;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .auto-resi-notice {
@@ -680,18 +680,18 @@
   margin-bottom: 1rem;
 }
 
-/* Halaman Konfirmasi Kode Resi */
+/* Halaman Konfirmasi Kode Resi (nujma_kode resi.png) */
 .success-hero {
   text-align: center;
   margin-bottom: 1.25rem;
 }
 
 .success-hero__circle {
-  width: 68px;
-  height: 68px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
   background-color: var(--color-primary);
-  color: #FFFFFF;
+  color: #0F172A;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -699,7 +699,7 @@
 }
 
 .success-hero h1 {
-  font-size: 1.35rem;
+  font-size: 1.4rem;
   font-weight: 800;
   margin-bottom: 0.25rem;
 }
@@ -710,11 +710,10 @@
 }
 
 .resi-highlight-box {
-  background-color: var(--color-bg);
-  border: 1px solid var(--color-border);
+  background-color: #F1F4F9;
   border-radius: var(--radius-md);
-  padding: 1rem;
-  margin-bottom: 1rem;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.125rem;
 }
 
 .resi-highlight-box__label {
@@ -733,7 +732,7 @@
 }
 
 .resi-highlight-box__code {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 800;
   color: var(--color-text-main);
 }
@@ -754,9 +753,9 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  background-color: #E2E8F0;
-  border-radius: var(--radius-md);
-  padding: 0.875rem 1rem;
+  background-color: var(--color-primary-tint);
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1rem;
   margin-bottom: 1.25rem;
   font-size: 0.8rem;
   color: var(--color-text-main);
@@ -768,7 +767,7 @@
   line-height: 1.4;
 }
 
-/* Halaman Nota Pesanan (admin-nota-pesanan.html) */
+/* Halaman Nota Pesanan (nota.png) */
 .nota-device-bar {
   display: flex;
   align-items: flex-start;
@@ -789,13 +788,13 @@
   align-items: flex-end;
   font-size: 0.72rem;
   color: var(--color-text-muted);
-  line-height: 1.4;
+  line-height: 1.45;
   text-align: right;
   flex-shrink: 0;
 }
 
 .nota-card-title {
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   font-weight: 700;
   color: var(--color-text-main);
   margin-bottom: 0.35rem;
@@ -818,7 +817,7 @@
 .estimasi-pill-soft {
   background-color: var(--color-surface-muted);
   color: var(--color-text-main);
-  padding: 0.35rem 0.85rem;
+  padding: 0.35rem 0.9rem;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 700;
@@ -834,7 +833,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  background-color: #E8EEF9;
+  background-color: var(--color-primary-tint);
   border-radius: var(--radius-lg);
   padding: 0.95rem 1rem;
   margin-bottom: 1rem;
@@ -866,17 +865,42 @@
   color: var(--color-text-main);
 }
 
-/* Halaman Update Status: Progress Bar Kapsul ala Figma & Tahapan */
+/* Halaman Update Status (update Status.png) */
+.update-header-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--shadow-card);
+}
+
+.update-header-card h1 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.update-header-card p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
 .close-btn-square {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-sm);
-  background-color: var(--color-text-main);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background-color: #0F172A;
   color: #FFFFFF;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .progress-header-row {
@@ -887,11 +911,13 @@
 }
 
 .soft-status-pill {
+  display: inline-flex;
+  align-items: center;
   background-color: var(--color-primary-soft);
   color: var(--color-primary-text);
-  padding: 0.3rem 0.85rem;
+  padding: 0.45rem 1.15rem;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
 }
 
@@ -919,7 +945,7 @@
 .stage-selector-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .stage-option {
@@ -948,7 +974,7 @@
 }
 
 .stage-option.active {
-  background-color: var(--color-primary-soft);
+  background-color: var(--color-primary-tint);
   border-color: var(--color-primary);
 }
 
@@ -956,7 +982,22 @@
   color: var(--color-primary);
 }
 
-/* Halaman Pengambilan & Pelunasan */
+.photo-upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  margin-top: 0.45rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+}
+
+/* Halaman Pengambilan, Check-in Pelanggan & Selesai Total */
 .page-header--left {
   justify-content: flex-start;
   gap: 0.875rem;
@@ -967,27 +1008,89 @@
 }
 
 .page-header__sub {
-  font-size: 0.8rem;
+  font-size: 0.825rem;
   color: var(--color-text-muted);
 }
 
+/* Kartu Check-in Pelanggan Datang (nazwa_pelanggan datang.png) */
+.checkin-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.checkin-card__name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.checkin-card__sub {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 0.1rem;
+}
+
+.checkin-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-text-main);
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.checkin-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+}
+
+.checkin-card__bill-label {
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.checkin-card__bill-amount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1.25;
+}
+
+.checkin-card__bill-method {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Checkbox Status Pembayaran (saskia_update diambil/lunas.png) */
 .pay-check-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0.65rem 0;
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.9rem;
+  font-size: 0.925rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.pay-check-row input[type="radio"] {
-  width: 18px;
-  height: 18px;
+.pay-check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
   accent-color: var(--color-primary);
+  border-radius: 4px;
+  cursor: pointer;
 }
 
+/* Ringkasan Diskon & Total 2 Kolom (saskia_selesai total.png) */
 .summary-mini-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -998,19 +1101,22 @@
 }
 
 .summary-mini-box {
-  background-color: var(--color-bg);
+  background-color: #F8FAFC;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 0.75rem;
+  padding: 0.85rem 1rem;
 }
 
 .summary-mini-box span {
   display: block;
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 0.2rem;
 }
 
 .summary-mini-box strong {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 800;
   color: var(--color-text-main);
 }

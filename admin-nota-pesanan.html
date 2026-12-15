@@ -10,7 +10,7 @@
 </head>
 <body>
   <main class="app-container">
-    <!-- Header Nota Pesanan -->
+    <!-- Header Nota Pesanan (nota.png) -->
     <header class="page-header page-header--left no-print">
       <a href="admin-dashboard.html" id="btnBackNota" class="page-header__back" aria-label="Kembali">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -26,17 +26,17 @@
 
     <!-- Judul Perangkat & Identitas Pelanggan -->
     <div class="nota-device-bar">
-      <h2 class="nota-device-bar__title" id="npDeviceTitle">Servis Laptop KHMG</h2>
+      <h2 class="nota-device-bar__title" id="npDeviceTitle">Servis iPhone 13 Pro</h2>
       <div class="nota-device-bar__meta">
-        <span id="npCustomerName">Pelanggan : Budiono siregar</span>
-        <span id="npTicketCode">ID : ABC-20261103</span>
+        <span id="npCustomerName">Pelanggan : Budiono S.</span>
+        <span id="npTicketCode">ID : SRV-20261103</span>
       </div>
     </div>
 
     <!-- Kartu Keluhan Perangkat -->
     <section class="card">
       <h3 class="nota-card-title">Keluhan Perangkat</h3>
-      <p class="nota-card-desc" id="npComplaint">Komponen kotor dan pasta kering</p>
+      <p class="nota-card-desc" id="npComplaint">Layar pecah dan baterai cepat habis</p>
     </section>
 
     <!-- Kartu Teknisi Penanggung Jawab -->
@@ -49,31 +49,31 @@
     <section class="card">
       <h3 class="nota-card-title">Estimasi Selesai</h3>
       <div class="nota-est-row">
-        <span class="estimasi-pill-soft" id="npDurationPill">3 Hari lagi</span>
+        <span class="estimasi-pill-soft" id="npDurationPill">2 Hari lagi</span>
         <span class="nota-est-date" id="npEstDate">Minggu, 13 Desember 2026</span>
       </div>
     </section>
 
     <!-- Kartu Rincian Biaya -->
     <section class="card">
-      <div class="kv-list">
+      <div class="kv-list" id="npCostItems">
         <div class="kv-row">
-          <span class="kv-row__label muted">Biaya Suku Cadang</span>
-          <span class="kv-row__value" id="npPartCost">Rp 30.000</span>
+          <span class="kv-row__label muted">Biaya Sparepart (LCD)</span>
+          <span class="kv-row__value">Rp1.500.000</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-row__label muted">Biaya Sparepart (Baterai)</span>
+          <span class="kv-row__value">Rp450.000</span>
         </div>
         <div class="kv-row">
           <span class="kv-row__label muted">Jasa Servis</span>
-          <span class="kv-row__value" id="npServiceCost">Rp 100.000</span>
-        </div>
-        <div class="kv-row" id="npDiscountRow">
-          <span class="kv-row__label muted">Diskon</span>
-          <span class="kv-row__value" id="npDiscountCost">Rp 0</span>
+          <span class="kv-row__value">Rp150.000</span>
         </div>
       </div>
 
       <div class="kv-divider-row">
         <span class="kv-row__label" style="font-size: 0.95rem;">Total Estimasi</span>
-        <span class="kv-row__value" style="font-weight: 800; font-size: 1.1rem;" id="npTotalCost">Rp 130.000</span>
+        <span class="kv-row__value" style="font-weight: 800; font-size: 1.15rem;" id="npTotalCost">Rp2.100.000</span>
       </div>
     </section>
 
@@ -101,7 +101,7 @@
     </div>
   </main>
 
-  <!-- Bottom Navigation Admin (Tab Transaksi Aktif sesuai Lampiran) -->
+  <!-- Bottom Navigation Admin (Tab Transaksi Aktif sesuai Figma) -->
   <nav class="bottom-nav no-print" aria-label="Navigasi Admin">
     <a href="admin-dashboard.html" class="nav-item">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
