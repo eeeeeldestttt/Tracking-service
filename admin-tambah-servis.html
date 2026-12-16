@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat Tiket Servis - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header Buat Tiket Servis -->
+    <header class="dash-topbar">
+      <div>
+        <h1>Buat Tiket Servis</h1>
+        <p>Input data pelanggan</p>
+      </div>
+      <span class="role-pill-badge">Admin</span>
+    </header>
+
+    <!-- Form Data Pelanggan & Perangkat -->
+    <form id="createTicketForm" novalidate>
+      <section class="card">
+        <h2 class="card-section-title">Data pelanggan</h2>
+
+        <div id="createError" class="alert-error" role="alert">
+          Harap lengkapi nama pelanggan, merek &amp; tipe barang, serta keluhan kerusakan.
+        </div>
+
+        <div class="form-group">
+          <label for="custName" class="form-label form-label--normal">Nama Pelanggan</label>
+          <input type="text" id="custName" class="form-input" placeholder="Masukkan nama pelanggan" required>
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone" class="form-label form-label--normal">Nomor telepon</label>
+          <input type="tel" id="custPhone" class="form-input" placeholder="Masukkan nomor WhatsApp/HP">
+        </div>
+
+        <div class="grid-2-col">
+          <div class="form-group">
+            <label for="deviceType" class="form-label form-label--normal">Jenis Perangkat</label>
+            <select id="deviceType" class="form-select">
+              <option value="Laptop">Laptop</option>
+              <option value="PC Desktop">PC Desktop</option>
+              <option value="Smartphone">Smartphone</option>
+              <option value="Kamera / Digicam">Kamera / Digicam</option>
+              <option value="Printer">Printer</option>
+              <option value="Elektronik Lainnya">Elektronik Lainnya</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="deviceName" class="form-label form-label--normal">Merek &amp; Tipe</label>
+            <input type="text" id="deviceName" class="form-input" placeholder="Masukkan merek dan tipe" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="complaint" class="form-label form-label--normal">Keluhan Kerusakan</label>
+          <textarea id="complaint" class="form-textarea" placeholder="Jelaskan detail kerusakan perangkat...." required></textarea>
+        </div>
+      </section>
+
+      <!-- Estimasi Pengerjaan & Biaya Awal -->
+      <section class="card">
+        <h2 class="card-section-title">Estimasi Pengerjaan &amp; Biaya</h2>
+        <div class="grid-2-col">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="estDays" class="form-label form-label--normal">Estimasi Selesai</label>
+            <select id="estDays" class="form-select">
+              <option value="1 Hari">1 Hari</option>
+              <option value="2 Hari">2 Hari</option>
+              <option value="3 Hari" selected>3 Hari</option>
+              <option value="5 Hari">5 Hari</option>
+              <option value="7 Hari">7 Hari</option>
+            </select>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="estCost" class="form-label form-label--normal">Estimasi Biaya Jasa (Rp)</label>
+            <input type="number" id="estCost" class="form-input" placeholder="100000" value="100000" min="0">
+          </div>
+        </div>
+      </section>
+
+      <!-- Kotak Info Resi Otomatis -->
+      <div class="auto-resi-notice">
+        Kode resi akan dibuat otomatis oleh sistem setelah menekan Tambah servis
+      </div>
+
+      <!-- Tombol Aksi Utama -->
+      <div class="action-stack">
+        <button type="submit" class="btn btn-primary">Tambah Servis</button>
+        <a href="admin-dashboard.html" class="btn btn-outline-dark">Batal</a>
+      </div>
+    </form>
+  </main>
+
+  <!-- Bottom Navigation Admin -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Service - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container app-container--no-nav">
+    <header class="page-header">
+      <a href="pelacakan.html" class="page-header__back" aria-label="Kembali ke Pelacakan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <h1 class="page-header__title">Detail Service</h1>
+    </header>
+
+    <div class="filter-pills">
+      <span class="chip" id="detChipKategori">Laptop</span>
+      <span class="chip chip--active" id="detChipStatus">Proses Perbaikan</span>
+      <span class="chip" id="detChipTanggal">3 Nov 2026</span>
+    </div>
+
+    <section class="card">
+      <div class="ticket-top">
+        <span>Nomor Tiket</span>
+        <span class="badge-new" id="detBadge">Baru</span>
+      </div>
+
+      <img src="assets/images/laptop-detail.png" alt="Foto Perangkat Servis" class="device-photo">
+
+      <div class="detail-field">
+        <div class="detail-field__label">No. Resi :</div>
+        <div class="detail-field__value" id="detKode">ABC-20261103</div>
+      </div>
+
+      <div class="detail-field">
+        <div class="detail-field__label">Pelanggan :</div>
+        <div class="detail-field__value" id="detNama">Budiono siregar</div>
+      </div>
+
+      <div class="detail-field">
+        <div class="detail-field__label">Kerusakan :</div>
+        <div class="detail-field__value" id="detKerusakan">Komponen kotor dan pasta kering</div>
+      </div>
+
+      <div class="detail-field">
+        <div class="detail-field__label">Tanggal masuk :</div>
+        <div class="detail-field__value" id="detTglMasuk">03 November 2026, 11:20 WIB</div>
+      </div>
+
+      <div class="detail-status-row">
+        <div style="font-size: 0.875rem;">
+          <strong>Status :</strong> <span id="detStatusText">Proses perbaikan</span>
+        </div>
+        <span class="estimasi-tag" id="detEstimasi">Estimasi: 1 hari</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 1.05rem; font-weight: 800;">Pelacakan Status</h2>
+      <ul class="timeline" id="detTimeline">
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--done">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <h4>Servis Dibuat</h4>
+            <p>11:20 - Nomor tiket &amp; resi berhasil dibuat</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--done">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+          </div>
+          <div class="timeline-content">
+            <h4>Pengecekan</h4>
+            <p>11:30 - Teknisi melakukan pengecekan kerusakan</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--active"></div>
+          <div class="timeline-content">
+            <h4>Sedang Diperbaiki</h4>
+            <p>13:00 - Proses pembersihan dan repasta</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--pending"></div>
+          <div class="timeline-content">
+            <h4>Pengecekan Akhir (QC)</h4>
+            <p>Menunggu uji coba kualitas</p>
+          </div>
+        </li>
+
+        <li class="timeline-item">
+          <div class="timeline-icon timeline-icon--pending"></div>
+          <div class="timeline-content">
+            <h4>Siap Diambil</h4>
+            <p>Pengambilan oleh pelanggan</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 0.9rem; font-weight: 800; margin-bottom: 0.35rem;">Catatan untuk Pelanggan</h2>
+      <p id="detCatatanPelanggan" style="font-size: 0.85rem; color: var(--color-text-main);">Harap membawa bukti resi asli saat mengambil</p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size: 0.95rem; font-weight: 800; margin-bottom: 0.75rem;">Rincian Biaya</h2>
+      <div class="cost-row">
+        <span>Jasa perbaikan</span>
+        <span id="detBiayaJasa">Rp 100.000</span>
+      </div>
+      <div class="cost-row">
+        <span>Suku cadangan / Part</span>
+        <span id="detBiayaPart">Rp 30.000</span>
+      </div>
+      <div class="cost-total">
+        <span>Total Biaya</span>
+        <span id="detBiayaTotal">Rp 130.000</span>
+      </div>
+      <div class="cost-sub">
+        <span>Status Pembayaran</span>
+        <span id="detStatusBayar">Belum Lunas</span>
+      </div>
+    </section>
+
+    <div class="action-stack no-print">
+      <button type="button" id="btnOpenInvoiceModal" class="btn btn-primary">Unduh Invoice</button>
+      <a href="#hubungi-teknisi" class="btn btn-outline-dark">Hubungi Admin / Teknisi</a>
+    </div>
+  </main>
+
+  <div id="invoiceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <p id="modalTitle">Apakah anda yakin ingin mengunduh Invoice?</p>
+      <div class="modal-actions">
+        <button type="button" id="btnCancelModal" class="btn btn-outline-primary">Tidak</button>
+        <button type="button" id="btnConfirmDownload" class="btn btn-primary">Iya</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pelanggan Datang & Pengambilan - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header Halaman -->
+    <header class="page-header page-header--left">
+      <a href="admin-dashboard.html" class="page-header__back" aria-label="Kembali ke Dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </a>
+      <div class="page-header__text">
+        <h1 class="page-header__title">Pelanggan Datang &amp; Pelunasan</h1>
+        <p class="page-header__sub" id="pickupSubtitle">Pesanan siap diambil &amp; konfirmasi pembayaran</p>
+      </div>
+    </header>
+
+    <!-- Langkah 1: Pencarian Kode Resi / Nama / No. HP Pelanggan -->
+    <section id="pickupSearchSection">
+      <form id="pickupSearchForm" style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+        <input type="text" id="pickupKodeInput" class="form-input" placeholder="Cari kode resi, nama, atau No. HP pelanggan" required>
+        <button type="submit" class="btn btn-primary" style="width: auto; white-space: nowrap;">Cek</button>
+      </form>
+      <a href="admin-tambah-servis.html" class="btn btn-primary" style="margin-bottom: 1rem;">+ Tambah Pelanggan Baru</a>
+      <div id="pickupError" class="alert-error">
+        Data pelanggan atau kode resi tidak ditemukan.
+      </div>
+    </section>
+
+    <!-- Langkah 2: Ringkasan Pesanan, Catatan, Rincian Biaya & Status Pembayaran -->
+    <div id="pickupMainView">
+      <section class="card">
+        <div class="ticket-list-card__header" style="margin-bottom: 0.75rem;">
+          <h2 class="card-section-title" style="margin:0;">Ringkasan Pesanan <span id="pkKode">ABC-20261103</span></h2>
+          <span class="badge-pill badge-pill--amber" id="pkStatusBadge">Siap Diambil</span>
+        </div>
+
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-row__label muted">Pelanggan</span>
+            <span class="kv-row__value" id="pkNama">Budiono siregar</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Nomor HP</span>
+            <span class="kv-row__value" id="pkTelepon">081234567890</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Unit Elektronik</span>
+            <span class="kv-row__value" id="pkBarang">Laptop KHMG</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Status Servis</span>
+            <span class="kv-row__value" id="pkStatusText">Sedang Diperbaiki</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-section-title">Catatan Terkini</h2>
+        <p id="pkCatatan" style="font-size: 0.875rem; color: var(--color-text-muted); line-height: 1.5;">
+          Unit sudah dites normal dan siap diambil pelanggan.
+        </p>
+      </section>
+
+      <h3 class="form-label form-label--normal" style="margin-bottom: 0.5rem;">Rincian Biaya</h3>
+      <section class="card">
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-row__label muted">Biaya Jasa Servis</span>
+            <span class="kv-row__value" id="pkBiayaJasa">Rp 100.000</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Biaya Suku Cadang</span>
+            <span class="kv-row__value" id="pkBiayaPart">Rp 30.000</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Diskon</span>
+            <span class="kv-row__value" id="pkDiskon">Rp 0</span>
+          </div>
+        </div>
+        <div class="kv-divider-row">
+          <span class="kv-row__label" style="font-size: 0.95rem;">Total Biaya</span>
+          <span class="kv-row__value" style="font-weight: 800; font-size: 1.15rem; color: var(--color-text-main);" id="pkTotal">Rp 130.000</span>
+        </div>
+      </section>
+
+      <form id="confirmPickupForm">
+        <h3 class="form-label form-label--normal" style="margin-bottom: 0.5rem;">Status Pembayaran</h3>
+        <section class="card">
+          <label class="pay-check-row">
+            <span>Lunas</span>
+            <input type="radio" name="payStatus" value="lunas" id="radioLunas" checked>
+          </label>
+          <label class="pay-check-row" style="border-bottom: none; padding-bottom: 0;">
+            <span>Belum Lunas</span>
+            <input type="radio" name="payStatus" value="belum" id="radioBelumLunas">
+          </label>
+
+          <div class="form-group" style="margin-top: 0.875rem; margin-bottom: 0;">
+            <label for="paymentMethod" class="form-label form-label--normal">Metode Pembayaran</label>
+            <select id="paymentMethod" class="form-select">
+              <option value="Tunai (Cash)">Tunai (Cash)</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="action-stack">
+          <button type="submit" id="btnConfirmPickup" class="btn btn-primary">Konfirmasi Diambil &amp; Lunas</button>
+          <a href="admin-resi-nota.html" id="btnViewNotaPickup" class="btn btn-outline-dark">Lihat / Cetak Nota</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Langkah 3: Tampilan Konfirmasi "Pesanan Selesai!" (Muncul setelah konfirmasi) -->
+    <div id="pickupCompletedView" style="display: none;">
+      <div style="margin-bottom: 1rem;">
+        <p style="font-size: 0.9rem; color: var(--color-text-muted);">Barang telah diperbaiki &amp; diserahkan.</p>
+        <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Pesanan Selesai!</h2>
+        <span class="badge-pill badge-pill--green">Selesai</span>
+      </div>
+
+      <section class="card">
+        <h3 class="card-section-title">Detail Pesanan</h3>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-row__label muted">No. Pesanan</span>
+            <span class="kv-row__value" id="doneKode">ABC-20261103</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Pelanggan</span>
+            <span class="kv-row__value" id="doneNama">Budiono siregar</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Unit Elektronik</span>
+            <span class="kv-row__value" id="doneBarang">Laptop KHMG</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Status</span>
+            <span class="badge-pill badge-pill--green">Success • Lunas</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-row__label muted">Biaya Jasa</span>
+            <span class="kv-row__value" id="doneJasa">Rp 100.000</span>
+          </div>
+          <div class="kv-row">
+            <span class="kv-row__label muted">Suku Cadang</span>
+            <span class="kv-row__value" id="donePart">Rp 30.000</span>
+          </div>
+        </div>
+        <div class="summary-mini-grid">
+          <div class="summary-mini-box">
+            <span>Diskon</span>
+            <strong id="doneDiskon">Rp 0</strong>
+          </div>
+          <div class="summary-mini-box">
+            <span>Total</span>
+            <strong id="doneTotal">Rp 130.000</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="action-stack">
+        <a href="admin-dashboard.html" class="btn btn-primary">Selesai &amp; Kembali Beranda</a>
+        <a href="admin-resi-nota.html" id="btnDoneNota" class="btn btn-outline-primary">Cetak Nota Akhir</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Bottom Navigation Admin -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

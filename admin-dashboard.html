@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - Service Tracer</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <main class="app-container">
+    <!-- Header Dashboard Admin -->
+    <header class="dash-topbar">
+      <div>
+        <h1>Service Tracer</h1>
+        <p>Dashboard Admin</p>
+      </div>
+      <a href="index.html" class="icon-btn-circle" aria-label="Keluar ke Halaman Awal" title="Keluar">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Tombol Utama Buat Pesanan -->
+    <div style="margin-bottom: 1rem;">
+      <a href="admin-tambah-servis.html" class="btn btn-primary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Buat Pesanan</span>
+      </a>
+    </div>
+
+    <!-- Pencarian Nama atau Kode Resi -->
+    <div class="search-input-wrap">
+      <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        id="adminSearchInput"
+        class="form-input search-input-field"
+        placeholder="Cari nama atau kode resi"
+      >
+    </div>
+
+    <!-- Kartu Sorotan Perangkat Terbaru -->
+    <section class="card featured-ticket-card" id="featuredTicketCard" aria-label="Sorotan Servis">
+      <div class="featured-ticket-card__top">
+        <span class="ticket-code" id="featKode">ABC-20261103</span>
+        <span class="badge-pill badge-pill--blue" id="featStatus">Sedang Diperbaiki</span>
+      </div>
+      <div class="featured-ticket-card__media">
+        <img src="assets/images/laptop-detail.png" alt="Perangkat Servis" onerror="this.style.display='none'">
+      </div>
+      <div class="featured-ticket-card__bottom">
+        <span class="featured-device-name" id="featBarang">Laptop KHMG</span>
+        <span class="featured-cust-name" id="featNama">Budiono siregar</span>
+      </div>
+    </section>
+
+    <!-- Grid Statistik 2x2 -->
+    <section class="admin-stats-grid" aria-label="Ringkasan Unit Servis">
+      <div class="admin-stat-box">
+        <div class="admin-stat-box__title">Total Servis</div>
+        <div class="admin-stat-box__num"><span id="statTotal">0</span> <small>Unit</small></div>
+        <div class="admin-stat-box__sub">Bulan Ini</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="admin-stat-box__title">Dikerjakan</div>
+        <div class="admin-stat-box__num"><span id="statProses">0</span> <small>Unit</small></div>
+        <div class="admin-stat-box__sub">Di Workshop</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="admin-stat-box__title">Tunggu QC / Part</div>
+        <div class="admin-stat-box__num"><span id="statPart">0</span> <small>Unit</small></div>
+        <div class="admin-stat-box__sub">Perlu tindakan</div>
+      </div>
+      <div class="admin-stat-box">
+        <div class="admin-stat-box__title">Siap Ambil</div>
+        <div class="admin-stat-box__num"><span id="statSelesai">0</span> <small>Unit</small></div>
+        <div class="admin-stat-box__sub">Belum diambil</div>
+      </div>
+    </section>
+
+    <!-- Header Daftar Transaksi & Filter -->
+    <section aria-label="Daftar Pesanan dan Transaksi">
+      <div class="section-split-header">
+        <h2>Pembayaran &amp; Servis</h2>
+        <span>Transaksi</span>
+      </div>
+
+      <div class="filter-tabs" role="tablist">
+        <button type="button" class="filter-tab active" data-filter="all">Semua</button>
+        <button type="button" class="filter-tab" data-filter="proses">Dikerjakan</button>
+        <button type="button" class="filter-tab" data-filter="selesai">Siap Ambil</button>
+        <button type="button" class="filter-tab" data-filter="diambil">Lunas / Arsip</button>
+      </div>
+
+      <!-- Daftar Kartu Transaksi / Tiket Servis -->
+      <div id="adminTicketList"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Admin (3 Menu Utama sesuai Desain) -->
+  <nav class="bottom-nav" aria-label="Navigasi Admin">
+    <a href="admin-dashboard.html" class="nav-item active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+      <span>Dashboard</span>
+    </a>
+    <a href="admin-tambah-servis.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+      </svg>
+      <span>Pesanan</span>
+    </a>
+    <a href="admin-pengambilan.html" class="nav-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>Transaksi</span>
+    </a>
+  </nav>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
